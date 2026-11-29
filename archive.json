@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-22T04:40:06.335701+00:00",
+  "timestamp": "2026-11-29T05:06:51.205853+00:00",
   "repo": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
   "labels": [
     {
@@ -792,6 +792,126 @@
       "body": "Following up on my comment at the mic during the agentproto session at IETF 127.\n\nSection 4.4 has every agent in the chain run by a different provider, each in its own administrative domain. Every party in the use case is an agent in the chain. I propose adding one party: the organization that runs one of those agents. It can see a problem with its own agent, but it isn't a participant in the dialog.\n\n## Proposed addition to the description (4.4.1)\n\n> When the chain crosses organizations, the organization running one of its agents may detect a problem, such as a prompt injection, and need to pause that agent's side of the dialog, even though the organization is not a participant. The other participants need to see that the agent was paused, and why, so they don't treat the pause as a failure and retry or delegate elsewhere.\n\n## Proposed addition to the interaction flow (4.4.2)\n\nAdd a box for the organization running Agent-3, with a pause arrow into Agent-3. Agent-3's peers see the pause and its reason.\n\n```\n  +------------------+\n  | Initiating Agent |\n  +------------------+\n      |         |\n      v         v\n +--------+  +--------+  pause   +--------------+\n |Agent-2 |  |Agent-3 |<---------| Organization |\n +--------+  +--------+          | running      |\n      |          |               | Agent-3      |\n      v          v               +--------------+\n +--------+  +--------+\n |Agent-4 |  | Tools  |\n +--------+  +--------+\n```\n\n## Proposed addition to the example (4.4.3)\n\nA new step after step 2:\n\n> The recruitment agency sees its sourcing agent behaving unexpectedly after reading a profile from the job board. The agency is not a participant in the dialog, but it runs the sourcing agent, so it pauses the sourcing agent's side (B3-11). The hiring agent receives the pause with a reason saying the operator paused the agent (B3-12). It doesn't read the pause as a timeout, so it doesn't retry or delegate the search to another agency.\n\n## Proposed requirements (new, after B3-10)\n\n| REQ-ID | Description | Tag |\n|--------|-------------|-----|\n| B3-11 (proposed) | A party that is not a participant in a dialog, but has authority over one of its participants, is required to be able to cause that participant to pause its side of the dialog. | Dialog, Security |\n| B3-12 (proposed) | Such a pause is required to carry a reason the other participants can see, distinct from timeout, transport failure, and authorization failure. | Dialog, Transport |\n\n## Why the existing text doesn't cover this\n\n| Existing text | What it does | Why it misses this scenario |\n|---|---|---|\n| Section 4 intro | Says cross-domain operation adds authentication, authorization, and privacy requirements. | Doesn't cover each domain keeping control over its own agent while a dialog is running. |\n| B3-2 | Any agent can identify who originally authorized the task. | It identifies a party, but gives no party outside the chain a way to act. |\n| Section 4.3 | The orchestrator may relay authorization requests to the invoker. | Approval flows only up the chain, to the invoker. |\n| CMN-11, CMN-12 | Dialog changes are made and checked by participants. | Only participants can affect a dialog. |\n| CMN-5, B5-1 | Errors distinguish authentication, authorization, timeout, internal, validation, and translation failures. | No reason means \"paused by a party with authority\", so peers may retry. |\n| B3-10 | Cancellation and termination propagate along the chain. | Cancellation ends the subtask. A pause keeps it so it can resume, and the party that pauses isn't in the chain. |\n\n## Scope\n\nThis doesn't propose a mechanism. How the organization proves its authority over its agent stays with the OAuth and WIMSE work, as Section 5 already says. Two existing pieces help: B3-9 propagates dialog context along the chain, so the organization can find the affected dialog, and the Section 4.6 mediator, which validates requests before invoking anything, is a natural place to enforce the pause.\n\nThe same party exists in Section 4.5 (an organization running one of the reasoning agents) and in Section 4.6 (the operator behind the gateway). Starting with 4.4 keeps the change small.\n",
       "createdAt": "2026-11-17T21:24:51Z",
       "updatedAt": "2026-11-17T21:24:51Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 86,
+      "id": "I_kwDOSIVa8M8AAAABiw5gyg",
+      "title": "Address IETF 127 feedback on task-level detail and architectural assumptions",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/86",
+      "state": "OPEN",
+      "author": "tireddy2",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "The IETF 127 session raised the following points:\n\na) Tasks: the document should not go into task-level detail. Requirements should refer to the dialog and requests in progress, without defining tasks or task state.\nb) Architectural assumptions: requirements should state needs, not mechanisms. B3-9, B5-3 and B1-6 prescribe carrying or linking dialogs, identifiers and messages. The Linked Dialog definition, the \"Dialog Context and Task Context\" subsection and the Introduction also presume an architecture.\nc) Other WGs: requirements that belong to OAuth and WIMSE (B3-2 to B3-4, B3-6 to B3-8, CMN-8, CMN-10) should be attributed to that work rather than stated as protocol requirements.\nd) Duplicates: B2-1 duplicates B1-4, and B2-4 is covered by CMN-5, B2-2 and B2-5.\ne) Section 6: the A2A and MCP gaps should be stated with the related requirements, including real-time media.\nf) Section 7: the sentence relating dialog identifiers to audit records relates to audit work and should be removed.",
+      "createdAt": "2026-11-26T13:42:38Z",
+      "updatedAt": "2026-11-26T13:54:07Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/pull/87",
+          "createdAt": "2026-11-26T13:54:07Z",
+          "updatedAt": "2026-11-26T13:54:07Z"
+        }
+      ]
+    },
+    {
+      "number": 88,
+      "id": "I_kwDOSIVa8M8AAAABix6Iaw",
+      "title": "Add description on the main motivations for agentproto",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/88",
+      "state": "OPEN",
+      "author": "zaheduzzaman",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "During the meeting we received comments that the document was not clear about the motivations for agentproto that is not available in the current industry initiatives. Also, the use cases does not describe the requirements of multi-modality.\n\nWe should perhaps add a section as motivations and also highlight the User/principle to agent and agent to agent communication can be multi-modal. ",
+      "createdAt": "2026-11-26T14:39:55Z",
+      "updatedAt": "2026-11-26T14:39:55Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 89,
+      "id": "I_kwDOSIVa8M8AAAABi9vI5Q",
+      "title": "No use case shows revocation or authorization change",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/89",
+      "state": "OPEN",
+      "author": "tireddy2",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "CMN-10, CMN-12 and B1-7 cover revocation and authorization changes, but no use case shows either happening during a dialog. Add one across a delegation chain.",
+      "createdAt": "2026-11-27T06:37:50Z",
+      "updatedAt": "2026-11-27T06:37:50Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 90,
+      "id": "I_kwDOSIVa8M8AAAABi9vt1A",
+      "title": "No use case with participants of different modalities",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/90",
+      "state": "OPEN",
+      "author": "tireddy2",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "A1-4, A1-5 and A1-10 cover multiple modalities, but no use case shows participants with different modalities (for example text-only, voice and video), or a modality change during a dialog. Extend an existing use case, such as 4.1, or add one.",
+      "createdAt": "2026-11-27T06:38:43Z",
+      "updatedAt": "2026-11-27T06:38:43Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 91,
+      "id": "I_kwDOSIVa8M8AAAABi9xBcA",
+      "title": "Real-time and notification requirements exclude agent-to-tool",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/91",
+      "state": "OPEN",
+      "author": "tireddy2",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "A1-4 (real-time audio and video) and A1-6 (notifications while a request is in progress) apply only to App/Agent-to-Agent. Tools may also produce real-time streams or send notifications for long-running operations. Extend both to agent-to-tool.",
+      "createdAt": "2026-11-27T06:40:37Z",
+      "updatedAt": "2026-11-27T06:40:37Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 92,
+      "id": "I_kwDOSIVa8M8AAAABi9xTIw",
+      "title": "Multi-party dialogs",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/92",
+      "state": "OPEN",
+      "author": "tireddy2",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "The use cases assume two-party dialogs. Whether a dialog shared by more than two participants is needed is unresolved. Collect use cases that need it, and update the draft once the WG decides.",
+      "createdAt": "2026-11-27T06:41:01Z",
+      "updatedAt": "2026-11-27T06:41:01Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 93,
+      "id": "I_kwDOSIVa8M8AAAABjDoABQ",
+      "title": "Section 4.6: routing on request content must not decide whether the mediator validates",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/93",
+      "state": "OPEN",
+      "author": "colinmcnamara",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "Section 4.6.1 lets a mediator route a request \"based on the content and context of the request\" and, separately, \"validate agent requests before invocation\". The architecture \"allows access control ... to be applied uniformly at the mediation layer.\" None of that says what stays true when routing also decides whether the validation runs.\n\nA disclosed gateway bug illustrates the failure mode (GHSA-xr66-pq9r-2c8j, in vLLM Semantic Router). One trigger was a client-supplied header that matched a route; a catch-all route rule triggered it with no client input. The route's configuration retargeted the component that applied policy, so requests reached the backend with none of that policy evaluated. The fix was a configuration rename.\n\n## Proposed addition to the description (4.6.1), after the validation paragraph\n\n> When the mediator both routes and validates, routing, including routing on information the requesting agent supplies, selects the target but does not decide whether the mediator validates the request against the authorization and side-effect checks that apply to that target.\n\n## Why the existing text doesn't cover this\n\n| Existing text | What it does | Why it misses this |\n|---|---|---|\n| 4.6.1, \"allows ... to be applied uniformly at the mediation layer\" | Names a capability of the architecture | Not a property the text says survives when the mediator also routes |\n| 4.6.1, validation paragraph | The mediator may check the action against the granted authorization and for unintended or irreversible side effects | Says the check may exist, not that route selection can't skip it |\n| CMN-4 | A participant that receives an out-of-scope request rejects it with a scope-violation error | The bypassed check here is the mediator's validation, not a delegated-scope decision |\n| B5-1 | Requires error types for validation failure (side effects) and translation failure, distinct from authorization failure | Reporting, not whether validation runs |\n| Section 5 (as revised in #87) | Credential verification at time of use and scope narrowing at each hop, via OAuth and WIMSE, kept separate from the dialog protocol | Authorization checks; the question here is whether route selection can skip the mediator's own validation |\n\n## Scope\n\nA clarification in the description, no mechanism and no new requirement row, since the document is moving away from requirement rows. Different targets may carry different checks.",
+      "createdAt": "2026-11-27T13:39:52Z",
+      "updatedAt": "2026-11-27T13:39:52Z",
       "closedAt": null,
       "comments": []
     }
@@ -4672,6 +4792,139 @@
         }
       ],
       "reviews": []
+    },
+    {
+      "number": 87,
+      "id": "PR_kwDOSIVa8M8AAAABSH7Tcg",
+      "title": "Address comments received during IETF-127",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/pull/87",
+      "state": "OPEN",
+      "author": "tireddy2",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-11-26T13:50:24Z",
+      "updatedAt": "2026-11-27T13:00:47Z",
+      "baseRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
+      "baseRefName": "main",
+      "baseRefOid": "6ef72cef27ba8ac352330aa26d53e467cfa64655",
+      "headRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
+      "headRefName": "tireddy2-patch-21",
+      "headRefOid": "4f10e8809a7bf402049803098d0037ff43aacdf4",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOSIVa8M8AAAABamsRKg",
+          "commit": {
+            "abbreviatedOid": "151f2c9"
+          },
+          "author": "colinmcnamara",
+          "authorAssociation": "NONE",
+          "state": "COMMENTED",
+          "body": "Support moving the identity and authorization rows to section 5, per #86. Two mediator questions inline.",
+          "createdAt": "2026-11-26T20:52:16Z",
+          "updatedAt": "2026-11-26T20:52:16Z",
+          "comments": [
+            {
+              "originalPosition": 274,
+              "body": "Old B3-4 covered authorization \"including for tool invocations\" and excluded \"the identity or authorization scope of any intermediate agent in the chain\". This bullet keeps neither. Section 4.6.1 has a mediator present credentials \"on behalf of the requesting agent\", and a mediator is an entity, not always an agent. Was dropping those two clauses intended?",
+              "createdAt": "2026-11-26T20:52:16Z",
+              "updatedAt": "2026-11-26T20:52:16Z"
+            },
+            {
+              "originalPosition": 65,
+              "body": "The old CMN-4 had the error \"reported by the orchestrator or mediator\". The new text names only a delegated agent. In the 4.6.3 example, step 2, the gateway checks that the request matches the organizer's authorization. If the gateway rejects it, should it return the CMN-4 scope-violation error rather than CMN-5's generic authorization failure?",
+              "createdAt": "2026-11-26T20:52:16Z",
+              "updatedAt": "2026-11-26T20:52:16Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOSIVa8M8AAAABas4FbA",
+          "commit": {
+            "abbreviatedOid": "151f2c9"
+          },
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T10:38:28Z",
+          "updatedAt": "2026-11-27T10:38:28Z",
+          "comments": [
+            {
+              "originalPosition": 274,
+              "body": "Thanks, the bullet now applies to every participant, including tools and mediators: \"narrowing that scope at each hop, so that every participant acts only within the original authorization\".",
+              "createdAt": "2026-11-27T10:38:28Z",
+              "updatedAt": "2026-11-27T10:38:29Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOSIVa8M8AAAABas4tiA",
+          "commit": {
+            "abbreviatedOid": "151f2c9"
+          },
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T10:39:24Z",
+          "updatedAt": "2026-11-27T10:39:25Z",
+          "comments": [
+            {
+              "originalPosition": 65,
+              "body": "Agreed. CMN-4 now applies to any participant, including a mediator: \"A participant that receives a request exceeding or contradicting the delegated authorization scope is required to reject it with a structured error that identifies a scope violation, distinct from other authorization failures (CMN-5).\"",
+              "createdAt": "2026-11-27T10:39:24Z",
+              "updatedAt": "2026-11-27T10:39:25Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOSIVa8M8AAAABaueZXw",
+          "commit": {
+            "abbreviatedOid": "4f10e88"
+          },
+          "author": "colinmcnamara",
+          "authorAssociation": "NONE",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T13:00:47Z",
+          "updatedAt": "2026-11-27T13:00:47Z",
+          "comments": [
+            {
+              "originalPosition": 274,
+              "body": "Thanks, that covers it.",
+              "createdAt": "2026-11-27T13:00:47Z",
+              "updatedAt": "2026-11-27T13:00:47Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOSIVa8M8AAAABauebdg",
+          "commit": {
+            "abbreviatedOid": "4f10e88"
+          },
+          "author": "colinmcnamara",
+          "authorAssociation": "NONE",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T13:00:49Z",
+          "updatedAt": "2026-11-27T13:00:50Z",
+          "comments": [
+            {
+              "originalPosition": 65,
+              "body": "Agreed, thanks.",
+              "createdAt": "2026-11-27T13:00:49Z",
+              "updatedAt": "2026-11-27T13:00:50Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

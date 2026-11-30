@@ -211,7 +211,7 @@ Each per-use-case requirement is tagged with one or more of the following protoc
 | CMN-2  | Mutual authentication is required between all communicating parties. | Authentication |
 | CMN-3  | All protocol traffic is required to be encrypted and integrity-protected in transit. | Security |
 | CMN-4  | A participant that receives a request exceeding or contradicting the delegated authorization scope is required to reject it with a structured error that identifies a scope violation, distinct from other authorization failures (CMN-5). | Security |
-| CMN-5  | Structured error responses are required, distinguishing at minimum: authentication failure, authorization failure, timeout, and internal error. | Transport |
+| CMN-5  | Structured error responses are required, distinguishing at minimum: authentication failure, authorization failure, request validation failure, timeout, and internal error. | Transport |
 | CMN-6  | The protocol is required to provide a means to signal the priority of a request, so that time-critical requests can be scheduled ahead of lower-priority ones. | Transport |
 | CMN-7  | Cryptographic algorithm agility {{RFC7696}} is required for encryption, authentication, credential verification, and integrity protection. This is provided by TLS, WIMSE, and OAuth ({{relationship-oauth-wimse}}). | Security, Authentication |
 | CMN-8  | The validity of an agent's authentication credentials is required to be verified at the time of use. | Authentication |
@@ -507,7 +507,7 @@ and introduces additional requirements specific to authorization checkpoints in 
 
 | REQ-ID | Description | Tag |
 |--------|-------------|-----|
-| B2-1 | Before performing a sensitive action, an agent is required to be able to ask the orchestrator for authorization, stating what it would like to do (for example, transferring the remaining balance to a named account), so that the orchestrator can decide whether to authorize it. | Transport, Security |
+| B2-1 | Before performing a sensitive action, an agent is required to be able to ask the orchestrator for authorization, stating what it would like to do (for example, transferring the remaining balance to a named account), so that the orchestrator can decide whether to authorize it. The agent does not perform the action until it is authorized. | Transport, Security |
 | B2-2 | The orchestrator is required to be able to approve the action, deny it, or approve it with changes. |  Transport, Security |
 | B2-3 | An authorization checkpoint response is required to authorize only the action in the request it answers, including any approved modification to that action, and not any different or later action. | Transport, Security |
 | B2-4 | The protocol is required to support authorization requested and granted at the granularity of a specific operation, so that a sensitive action is authorized individually rather than covered by a broad, pre-existing authorization. | Transport, Security |
@@ -772,7 +772,7 @@ capacity at the venue during the concert.
 
 | REQ-ID | Description | Tag |
 |--------|-------------|-----|
-| B5-1  | The protocol is required to define error response types for request validation failure (rejected due to potential unintended or irreversible side effects) and protocol translation failure (rejected on unsuccessful translation of a request or response between supported protocols), distinct from authorization failure. | Transport, Security |
+| B5-1  | A mediator that translates between agent communication protocols is required to be able to signal a translation failure, distinct from the errors in CMN-5. | Transport, Security |
 | B5-2  | The protocol is required to support continuation of a dialog through a different mediator when the mediator in use fails. | Dialog |
 | B5-3  | The protocol is required to enable participants on each side of a mediator that translates between agent communication protocols to correlate the dialog across the translation. | Dialog |
 

@@ -5,9 +5,9 @@
 Agent Communication Protocols                                   T. Reddy
 Internet-Draft                                                 Z. Sarker
 Intended status: Informational                                     Nokia
-Expires: 31 May 2027                                              K. Yao
+Expires: 3 June 2027                                              K. Yao
                                                             China Mobile
-                                                        27 November 2026
+                                                        30 November 2026
 
 
                  Agentic AI Use Cases and Requirements
@@ -45,7 +45,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 31 May 2027.
+   This Internet-Draft will expire on 3 June 2027.
 
 Copyright Notice
 
@@ -251,7 +251,8 @@ Table of Contents
    | CMN-5  | Structured error responses are         | Transport      |
    |        | required, distinguishing at minimum:   |                |
    |        | authentication failure, authorization  |                |
-   |        | failure, timeout, and internal error.  |                |
+   |        | failure, request validation failure,   |                |
+   |        | timeout, and internal error.           |                |
    +--------+----------------------------------------+----------------+
    | CMN-6  | The protocol is required to provide a  | Transport      |
    |        | means to signal the priority of a      |                |
@@ -706,7 +707,9 @@ Table of Contents
     |        | what it would like to do (for example,   |            |
     |        | transferring the remaining balance to a  |            |
     |        | named account), so that the orchestrator |            |
-    |        | can decide whether to authorize it.      |            |
+    |        | can decide whether to authorize it.  The |            |
+    |        | agent does not perform the action until  |            |
+    |        | it is authorized.                        |            |
     +--------+------------------------------------------+------------+
     | B2-2   | The orchestrator is required to be able  | Transport, |
     |        | to approve the action, deny it, or       | Security   |
@@ -999,29 +1002,25 @@ Table of Contents
 
 4.6.4.  Additional Protocol Requirements
 
-   +========+============================================+============+
-   | REQ-ID | Description                                | Tag        |
-   +========+============================================+============+
-   | B5-1   | The protocol is required to define error   | Transport, |
-   |        | response types for request validation      | Security   |
-   |        | failure (rejected due to potential         |            |
-   |        | unintended or irreversible side effects)   |            |
-   |        | and protocol translation failure (rejected |            |
-   |        | on unsuccessful translation of a request   |            |
-   |        | or response between supported protocols),  |            |
-   |        | distinct from authorization failure.       |            |
-   +--------+--------------------------------------------+------------+
-   | B5-2   | The protocol is required to support        | Dialog     |
-   |        | continuation of a dialog through a         |            |
-   |        | different mediator when the mediator in    |            |
-   |        | use fails.                                 |            |
-   +--------+--------------------------------------------+------------+
-   | B5-3   | The protocol is required to enable         | Dialog     |
-   |        | participants on each side of a mediator    |            |
-   |        | that translates between agent              |            |
-   |        | communication protocols to correlate the   |            |
-   |        | dialog across the translation.             |            |
-   +--------+--------------------------------------------+------------+
+    +========+==========================================+============+
+    | REQ-ID | Description                              | Tag        |
+    +========+==========================================+============+
+    | B5-1   | A mediator that translates between agent | Transport, |
+    |        | communication protocols is required to   | Security   |
+    |        | be able to signal a translation failure, |            |
+    |        | distinct from the errors in CMN-5.       |            |
+    +--------+------------------------------------------+------------+
+    | B5-2   | The protocol is required to support      | Dialog     |
+    |        | continuation of a dialog through a       |            |
+    |        | different mediator when the mediator in  |            |
+    |        | use fails.                               |            |
+    +--------+------------------------------------------+------------+
+    | B5-3   | The protocol is required to enable       | Dialog     |
+    |        | participants on each side of a mediator  |            |
+    |        | that translates between agent            |            |
+    |        | communication protocols to correlate the |            |
+    |        | dialog across the translation.           |            |
+    +--------+------------------------------------------+------------+
 
                                  Table 6
 

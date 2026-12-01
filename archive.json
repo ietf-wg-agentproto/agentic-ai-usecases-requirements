@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-29T05:06:51.205853+00:00",
+  "timestamp": "2026-12-01T13:46:23.527029+00:00",
   "repo": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
   "labels": [
     {
@@ -767,7 +767,7 @@
       "labels": [],
       "body": "Following up on my comment at the mic during the agentproto session at IETF 127.\n\nSection 4.3 covers authorization at checkpoints the delegated agent asks for. I propose adding one scenario to it: the invoker withdraws permission between checkpoints while the delegated agent is unreachable. With the current text, the agent keeps acting until it reconnects.\n\n## Proposed addition to the description (4.3.1)\n\n> Between checkpoints, the invoker may withdraw permission, including while the delegated agent is unreachable. The delegated agent then stops acting until it can confirm that its authorization is still current. How long the agent can go without that confirmation is set by the deployment: short for a payment, longer for a research task.\n\n## Proposed addition to the interaction flow (4.3.2)\n\nAdd one step between checkpoints that repeats: the orchestrator confirms to the agent that its authorization is still current. If the agent can't get that confirmation, it pauses.\n\n```\n+---------------------+                        +------------+\n| Orchestrator Agent  |---Task Delegation----->|            |\n|                     |<--Progress Notif.------|            |\n|                     |---Authz Confirmation-->|  Agent(s)  |\n|                     |<--Authz Checkpoint-----|            |\n|                     |---Authz Response------>|            |\n|                     |<--Result Reporting-----|            |\n+---------------------+                        +------------+\n```\n\n## Proposed addition to the example (4.3.3)\n\nA new step between steps 2 and 3:\n\n> The closure agent loses contact with the orchestrator. While it is out of contact, the user tells the banking assistant to stop the closure. The closure agent can't confirm that its authorization is still current, so it stops before transferring the remaining balance (B2-7). When contact returns, it learns that the closure was withdrawn.\n\n## Proposed requirement (new, after B2-6)\n\n| REQ-ID | Description | Tag |\n|--------|-------------|-----|\n| B2-7 (proposed) | A delegated agent is required to stop acting when it cannot confirm that its authorization is still current, and to resume only after confirming it. | Security, Dialog |\n\n## Why the existing text doesn't cover this\n\n| Existing text | What it does | Why it misses this scenario |\n|---|---|---|\n| CMN-10 | Revocation propagates down the delegation chain. | It is a message that has to arrive. An unreachable agent never receives it. |\n| CMN-11 | Supports a dialog lifetime that can be changed. | Expiry ends the dialog. Nothing asks for the authorization to be confirmed again. |\n| CMN-12 | Rejects a dialog change that can't be confirmed as authorized. | It applies only when something about the dialog changes. |\n| B1-7, B1-8 | Check for revocation when a dialog resumes. | The check happens only on resume, after the agent has kept acting. |\n| B2-4 | Halts the subtask when a checkpoint gets no response. | It applies only after the agent asks for a checkpoint. |\n| B3-5 | The delegating agent halts when the delegated agent is unavailable. | Only the delegating side halts. The delegated agent keeps going. |\n\n## Scope\n\nThis doesn't propose a mechanism. Confirming the authorization itself stays with the OAuth and WIMSE work, as Section 5 already says. A lease that whoever authorized the task renews is one way to meet B2-7. The requirement leaves the mechanism open.\n\nThe scenario also applies to a delegation chain without an orchestrator (see #83). There, the confirmation comes from the hop that delegated the task.\n",
       "createdAt": "2026-11-17T21:24:50Z",
-      "updatedAt": "2026-11-21T01:45:59Z",
+      "updatedAt": "2026-12-01T04:59:59Z",
       "closedAt": null,
       "comments": [
         {
@@ -776,6 +776,13 @@
           "body": "Building on this issue, and related to #85.\n\nB2-7 covers stopping when authorization cannot be confirmed. Could 4.3 also show the other half: delegated authority that is suspended and later restored while the dialog continues?\n\nA user delegates work across agents in different administrative domains. The authorization system suspends that delegated authority, and the dialog context is kept. Later a participant reconnects, asks to resume, and the authority is restored.\n\nThree things stay distinct: dialog continuity, permission for a particular dialog operation, and authority to carry out the delegated work. A suspension need not stop status or cancellation exchanges. A restoration does not, by itself, permit every later operation. Nor does it revive checkpoint approvals given before the suspension, or authority held further down the delegation chain. The resumption check in 4.2 (B1-7) asks only that authorization \u201chas not been revoked\u201d, and suspended authority is not revoked authority.\n\nI am not proposing a suspension mechanism or an audit-record requirement; authorization checks stay with OAuth/WIMSE. If the current text already covers this, a pointer would be helpful.\n\nThis draws on property 4 of the joint text Kieran posted on 11 November:\nhttps://mailarchive.ietf.org/arch/msg/agentproto/259cuCwbpTK-dR7nlgJXIQsEQIA/\n\nRoberto Antonio Zagarella\nViolet Shores",
           "createdAt": "2026-11-21T01:45:59Z",
           "updatedAt": "2026-11-21T01:45:59Z"
+        },
+        {
+          "author": "arkadeo-netizen",
+          "authorAssociation": "NONE",
+          "body": "Supporting B2-7, with one addition about what the halt leaves behind.\n\nWhen an agent stops because it cannot confirm its authorization is current, that stop is itself an event in the dialog: the agent held authority, could not confirm it, and did not act. If the dialog record shows only the actions taken, the halt is invisible, and a later reviewer sees a gap they cannot explain.\n\nSo the use case should carry one more element: the dialog record shows the authorization state at each checkpoint, and where an agent halted under B2-7, it shows the halt and its reason. That is not an audit data structure. It is the dialog's own account of why it paused, and it is what makes the requirement checkable: a reviewer can tell the difference between an agent that stopped because it could not confirm authorization and an agent that never checked.\n\nThe interval matters too. The actions taken between the last confirmed checkpoint and the withdrawal are the contested ones in any later dispute, and the record should let a reviewer bound that interval: last confirmation, withdrawal, halt.\n\nStephen D. Smith, AeP Labs",
+          "createdAt": "2026-12-01T04:59:58Z",
+          "updatedAt": "2026-12-01T04:59:58Z"
         }
       ]
     },
@@ -847,9 +854,17 @@
       "labels": [],
       "body": "CMN-10, CMN-12 and B1-7 cover revocation and authorization changes, but no use case shows either happening during a dialog. Add one across a delegation chain.",
       "createdAt": "2026-11-27T06:37:50Z",
-      "updatedAt": "2026-11-27T06:37:50Z",
+      "updatedAt": "2026-12-01T04:57:19Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "arkadeo-netizen",
+          "authorAssociation": "NONE",
+          "body": "Here is the use case I believe the requirements are missing.\n\nA user delegates a task to an agent: assemble a purchase, with a spending limit and a set of permitted vendors. That agent delegates subtasks down a chain: one hop gathers quotes, another holds the payment credential, a third places the order. The dialog runs over minutes or hours, across several checkpoints.\n\nMid-dialog, the user's authorization changes. The spending limit is cut, or one vendor is withdrawn, or the delegation is revoked outright because the user sees something they did not intend. The change is real at the source. But nothing in the dialog carries it to the downstream hops, and the hop holding the payment credential acts on the authority it was given at the start: broader than the authority that exists at the moment it acts.\n\nThree things the use case should make concrete for CMN-10, CMN-12, and B1-7:\n\n1. Authorization state is per-action and time-varying. It is not established once when the dialog opens, and a credential presented at the final hop proves who delegated, not what is currently authorized.\n2. A downstream hop needs a way to learn that the authorization it is acting under has changed, or to re-confirm it before acting, when the action is consequential.\n3. After the fact, the dialog record should show which actions ran under which authorization state. Without that, a reviewer cannot distinguish an action that was authorized when taken from one that ran on stale authority, and the two look identical.\n\nHappy to draft this as use-case text for the document if the editors want it in that form.\n\nStephen D. Smith, AeP Labs",
+          "createdAt": "2026-12-01T04:57:19Z",
+          "updatedAt": "2026-12-01T04:57:19Z"
+        }
+      ]
     },
     {
       "number": 90,
@@ -895,9 +910,24 @@
       "labels": [],
       "body": "The use cases assume two-party dialogs. Whether a dialog shared by more than two participants is needed is unresolved. Collect use cases that need it, and update the draft once the WG decides.",
       "createdAt": "2026-11-27T06:41:01Z",
-      "updatedAt": "2026-11-27T06:41:01Z",
+      "updatedAt": "2026-12-01T12:48:04Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "arkadeo-netizen",
+          "authorAssociation": "NONE",
+          "body": "Offering the use case that makes multi-party dialogs a distinct problem rather than a larger two-party one: authorization divergence.\n\nParticipants in a shared dialog do not hold one authorization state between them. Each acts under its own mandate, and those mandates change independently. The case the draft does not yet show: three participants in a working dialog; mid-dialog, one participant's authorization is withdrawn by its principal while the others' stands. The dialog continues, correctly, among the remaining participants. But every action before the withdrawal was taken in a dialog that included a then-authorized participant, and every action after it was not, and any participant deciding whether to act on the dialog's earlier outputs needs to know which regime each output was produced under.\n\nTwo-party dialogs hide this because the states are few enough to reconstruct informally. In a multi-party dialog the reconstruction fails: unless the dialog record shows, per participant, the authorization state under which each contribution was made, and marks the point where one participant's state changed, a later reader sees a single conversation and assumes a single standing. That assumption is exactly wrong in the case that matters.\n\nSo the requirement I would draw from the case: where a dialog has more than two participants, the record of the dialog should make each participant's authorization state, and changes to it, attributable to that participant's contributions, so the dialog can be read afterward as the several overlapping authorizations it actually was. I am glad to draft the use-case text in the draft's format if the editors want it.\n\nStephen D. Smith, AeP Labs",
+          "createdAt": "2026-12-01T06:12:08Z",
+          "updatedAt": "2026-12-01T06:12:08Z"
+        },
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks Stephen. What is the use case? Please describe the participants, what they are doing, and why they need to share one dialog rather than each having a two-party dialog with a hub.",
+          "createdAt": "2026-12-01T12:48:04Z",
+          "updatedAt": "2026-12-01T12:48:04Z"
+        }
+      ]
     },
     {
       "number": 93,
@@ -911,9 +941,17 @@
       "labels": [],
       "body": "Section 4.6.1 lets a mediator route a request \"based on the content and context of the request\" and, separately, \"validate agent requests before invocation\". The architecture \"allows access control ... to be applied uniformly at the mediation layer.\" None of that says what stays true when routing also decides whether the validation runs.\n\nA disclosed gateway bug illustrates the failure mode (GHSA-xr66-pq9r-2c8j, in vLLM Semantic Router). One trigger was a client-supplied header that matched a route; a catch-all route rule triggered it with no client input. The route's configuration retargeted the component that applied policy, so requests reached the backend with none of that policy evaluated. The fix was a configuration rename.\n\n## Proposed addition to the description (4.6.1), after the validation paragraph\n\n> When the mediator both routes and validates, routing, including routing on information the requesting agent supplies, selects the target but does not decide whether the mediator validates the request against the authorization and side-effect checks that apply to that target.\n\n## Why the existing text doesn't cover this\n\n| Existing text | What it does | Why it misses this |\n|---|---|---|\n| 4.6.1, \"allows ... to be applied uniformly at the mediation layer\" | Names a capability of the architecture | Not a property the text says survives when the mediator also routes |\n| 4.6.1, validation paragraph | The mediator may check the action against the granted authorization and for unintended or irreversible side effects | Says the check may exist, not that route selection can't skip it |\n| CMN-4 | A participant that receives an out-of-scope request rejects it with a scope-violation error | The bypassed check here is the mediator's validation, not a delegated-scope decision |\n| B5-1 | Requires error types for validation failure (side effects) and translation failure, distinct from authorization failure | Reporting, not whether validation runs |\n| Section 5 (as revised in #87) | Credential verification at time of use and scope narrowing at each hop, via OAuth and WIMSE, kept separate from the dialog protocol | Authorization checks; the question here is whether route selection can skip the mediator's own validation |\n\n## Scope\n\nA clarification in the description, no mechanism and no new requirement row, since the document is moving away from requirement rows. Different targets may carry different checks.",
       "createdAt": "2026-11-27T13:39:52Z",
-      "updatedAt": "2026-11-27T13:39:52Z",
+      "updatedAt": "2026-12-01T12:50:26Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks Colin. Agreed that route selection must not bypass a mediator's validation, but this is implementation guidance for a mediator rather than a use case need, and it adds no requirement. It would fit the security considerations of the architecture or protocol work.",
+          "createdAt": "2026-12-01T12:50:26Z",
+          "updatedAt": "2026-12-01T12:50:26Z"
+        }
+      ]
     }
   ],
   "pulls": [
@@ -4805,18 +4843,33 @@
       "labels": [],
       "body": "",
       "createdAt": "2026-11-26T13:50:24Z",
-      "updatedAt": "2026-11-27T13:00:47Z",
+      "updatedAt": "2026-11-30T07:40:08Z",
       "baseRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
       "baseRefName": "main",
       "baseRefOid": "6ef72cef27ba8ac352330aa26d53e467cfa64655",
       "headRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
       "headRefName": "tireddy2-patch-21",
-      "headRefOid": "4f10e8809a7bf402049803098d0037ff43aacdf4",
+      "headRefOid": "b95576b933645277b80fd95bd0d75d5ad3227970",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
-      "comments": [],
+      "comments": [
+        {
+          "author": "Pjhopper13",
+          "authorAssociation": "NONE",
+          "body": "Colin, the mediator clarification in the updated text is helpful. I have one related question from a treasury-controls perspective.\r\n\r\nIn \u00a74.3, the former B2-4 and the banking example explicitly left the affected operation halted and unresolved when an authorization-checkpoint response timed out. Those passages are removed in this revision. Where is the equivalent behaviour now specified?\r\n\r\nFor a fictional $2.5 million transfer requiring that approval, the checkpoint could time out while the dialog itself remains active. CMN-5 identifies timeout errors, while CMN-12 and B1-8 address dialog changes and resumption. Would it help to retain a sentence, or add a cross-reference, making clear that the affected transfer remains halted until the required authorization is established\u2014including following a mediator change?\r\n\r\nThat would give implementers a concrete test: an unanswered checkpoint remains unresolved, and continuing the dialog does not supply the missing approval. The authorization policy and verification can remain with the mechanisms identified in \u00a75.",
+          "createdAt": "2026-11-30T04:24:34Z",
+          "updatedAt": "2026-11-30T04:24:34Z"
+        },
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "> Colin, the mediator clarification in the updated text is helpful. I have one related question from a treasury-controls perspective.\r\n> \r\n> In \u00a74.3, the former B2-4 and the banking example explicitly left the affected operation halted and unresolved when an authorization-checkpoint response timed out. Those passages are removed in this revision. Where is the equivalent behaviour now specified?\r\n> \r\n> For a fictional $2.5 million transfer requiring that approval, the checkpoint could time out while the dialog itself remains active. CMN-5 identifies timeout errors, while CMN-12 and B1-8 address dialog changes and resumption. Would it help to retain a sentence, or add a cross-reference, making clear that the affected transfer remains halted until the required authorization is established\u2014including following a mediator change?\r\n> \r\n> That would give implementers a concrete test: an unanswered checkpoint remains unresolved, and continuing the dialog does not supply the missing approval. The authorization policy and verification can remain with the mechanisms identified in \u00a75.\r\n\r\nThanks. B2-1 now ends: \"The agent does not perform the action until it is authorized.\" So if the checkpoint times out, the transfer stays halted. The timeout itself is signalled as a distinct error (CMN-5).",
+          "createdAt": "2026-11-30T07:40:08Z",
+          "updatedAt": "2026-11-30T07:40:08Z"
+        }
+      ],
       "reviews": [
         {
           "id": "PRR_kwDOSIVa8M8AAAABamsRKg",

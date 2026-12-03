@@ -600,6 +600,7 @@ and introduces additional requirements specific to multi-hop delegation chains.
 | B3-2 | The protocol is required to allow a delegating agent to detect that a delegated agent has become unavailable and to stop work on the requests in progress with that agent. | Dialog, Transport |
 | B3-3 | The protocol is required to enable participants to correlate interactions across each hop of a delegation chain. | Dialog |
 | B3-4 | The protocol is required to propagate cancellation of a delegated request, and termination of a dialog, along the delegation chain, and to report to the party that initiated it whether the cancellation or termination took effect further down the chain, or that this could not be determined. | Dialog |
+| B3-5 | A delegated request is required not to be delegated back to an agent that is already in its delegation chain. | Dialog |
 
 ## Cooperative Reasoning and Consensus Formation {#cooperative-reasoning}
 
@@ -801,8 +802,6 @@ Security for agent communication reuses existing work:
   - conveying the identity of the entity that originally authorized the
     request;
 
-  - detecting a delegation chain that contains a cycle;
-
   - authorizing an individual action (B2-3, B2-4).
 
 - OAuth and WIMSE: carrying credentials, and verifying them at the time
@@ -862,10 +861,7 @@ This analysis reflects [A2A] and [MCP] at the time of writing.
 # Accountability and Auditing {#accountability-auditing}
 
 Accountability and auditing of agent actions are out of scope for this
-document. Audit and provenance representation is addressed by existing work,
-including W3C provenance (PROV) and Trace Context.
-
-Editor's note: Add a reference to IETF audit work once it progresses.
+document.
 
 # Security Considerations {#security}
 

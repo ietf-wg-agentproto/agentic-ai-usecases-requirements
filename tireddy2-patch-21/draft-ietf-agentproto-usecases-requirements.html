@@ -1048,11 +1048,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">agentic-ai-ucreq</td>
-<td class="right">November 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Reddy, et al.</td>
-<td class="center">Expires 3 June 2027</td>
+<td class="center">Expires 6 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1065,12 +1065,12 @@ svg {
 <dd class="internet-draft">draft-ietf-agentproto-usecases-requirements-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-11-30" class="published">30 November 2026</time>
+<time datetime="2026-12-03" class="published">3 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-03">3 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-06">6 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1125,7 +1125,7 @@ communication security, agent identity and authentication.<a href="#section-abst
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 3 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 6 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -2128,6 +2128,11 @@ and introduces additional requirements specific to multi-hop delegation chains.<
                 <td class="text-left" rowspan="1" colspan="1">The protocol is required to propagate cancellation of a delegated request, and termination of a dialog, along the delegation chain, and to report to the party that initiated it whether the cancellation or termination took effect further down the chain, or that this could not be determined.</td>
                 <td class="text-left" rowspan="1" colspan="1">Dialog</td>
               </tr>
+              <tr>
+                <td class="text-left" rowspan="1" colspan="1">B3-5</td>
+                <td class="text-left" rowspan="1" colspan="1">A delegated request is required not to be delegated back to an agent that is already in its delegation chain.</td>
+                <td class="text-left" rowspan="1" colspan="1">Dialog</td>
+              </tr>
             </tbody>
           </table>
 </section>
@@ -2417,10 +2422,7 @@ without exposing the client's own credentials;<a href="#section-5-2.3.2.3.1" cla
 request;<a href="#section-5-2.3.2.4.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-5-2.3.2.5">
-              <p id="section-5-2.3.2.5.1">detecting a delegation chain that contains a cycle;<a href="#section-5-2.3.2.5.1" class="pilcrow">¶</a></p>
-</li>
-            <li class="normal" id="section-5-2.3.2.6">
-              <p id="section-5-2.3.2.6.1">authorizing an individual action (B2-3, B2-4).<a href="#section-5-2.3.2.6.1" class="pilcrow">¶</a></p>
+              <p id="section-5-2.3.2.5.1">authorizing an individual action (B2-3, B2-4).<a href="#section-5-2.3.2.5.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </li>
@@ -2501,9 +2503,7 @@ CMN-11).<a href="#section-6-3.5.1" class="pilcrow">¶</a></p>
 <a href="#section-7" class="section-number selfRef">7. </a><a href="#name-accountability-and-auditing" class="section-name selfRef">Accountability and Auditing</a>
       </h2>
 <p id="section-7-1">Accountability and auditing of agent actions are out of scope for this
-document. Audit and provenance representation is addressed by existing work,
-including W3C provenance (PROV) and Trace Context.<a href="#section-7-1" class="pilcrow">¶</a></p>
-<p id="section-7-2">Editor's note: Add a reference to IETF audit work once it progresses.<a href="#section-7-2" class="pilcrow">¶</a></p>
+document.<a href="#section-7-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="security">

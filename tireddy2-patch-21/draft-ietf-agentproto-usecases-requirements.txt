@@ -5,9 +5,9 @@
 Agent Communication Protocols                                   T. Reddy
 Internet-Draft                                                 Z. Sarker
 Intended status: Informational                                     Nokia
-Expires: 3 June 2027                                              K. Yao
+Expires: 6 June 2027                                              K. Yao
                                                             China Mobile
-                                                        30 November 2026
+                                                         3 December 2026
 
 
                  Agentic AI Use Cases and Requirements
@@ -45,7 +45,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 3 June 2027.
+   This Internet-Draft will expire on 6 June 2027.
 
 Copyright Notice
 
@@ -838,6 +838,10 @@ Table of Contents
    |        | effect further down the chain, or that       |           |
    |        | this could not be determined.                |           |
    +--------+----------------------------------------------+-----------+
+   | B3-5   | A delegated request is required not to       | Dialog    |
+   |        | be delegated back to an agent that is        |           |
+   |        | already in its delegation chain.             |           |
+   +--------+----------------------------------------------+-----------+
 
                                   Table 5
 
@@ -1049,8 +1053,6 @@ Table of Contents
       -  conveying the identity of the entity that originally authorized
          the request;
 
-      -  detecting a delegation chain that contains a cycle;
-
       -  authorizing an individual action (B2-3, B2-4).
 
    *  OAuth and WIMSE: carrying credentials, and verifying them at the
@@ -1109,10 +1111,7 @@ Table of Contents
 7.  Accountability and Auditing
 
    Accountability and auditing of agent actions are out of scope for
-   this document.  Audit and provenance representation is addressed by
-   existing work, including W3C provenance (PROV) and Trace Context.
-
-   Editor's note: Add a reference to IETF audit work once it progresses.
+   this document.
 
 8.  Security Considerations
 

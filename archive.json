@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-01T13:46:23.527029+00:00",
+  "timestamp": "2026-12-03T23:18:20.290398+00:00",
   "repo": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
   "labels": [
     {
@@ -385,7 +385,7 @@
       "id": "I_kwDOSIVa8M8AAAABCIRrSQ",
       "title": "Correlation identifier",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/27",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "zaheduzzaman",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -394,9 +394,17 @@
       ],
       "body": "Do we need correlation identifiers? to related all the subtasks to a particular task. If not how we can do that?",
       "createdAt": "2026-05-13T12:30:30Z",
-      "updatedAt": "2026-05-21T11:06:15Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-12-03T07:29:17Z",
+      "closedAt": "2026-12-03T07:29:17Z",
+      "comments": [
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Covered by B3-3, which requires participants to be able to correlate interactions across each hop of a delegation chain.",
+          "createdAt": "2026-12-03T07:29:17Z",
+          "updatedAt": "2026-12-03T07:29:17Z"
+        }
+      ]
     },
     {
       "number": 31,
@@ -698,7 +706,7 @@
       "id": "I_kwDOSIVa8M8AAAABC-NOpg",
       "title": "Restructure the use case and requirement section to have based case cand additional case",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/62",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "zaheduzzaman",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
@@ -711,24 +719,32 @@
       ],
       "body": "Restructure Section 3 as \"Base Use Case and Common Requirements\"\nCould we place a basic \u201cuser(app client)-to-agent and agent\u2011to\u2011agent\u201d interaction as a foundational use case in Section 3, and then treat orchestrator agents, chained agents, coordinator agents, and mediator agents as derived use cases in Section 4? Agent\u2011to\u2011tool could also be placed in Section 3.\n\nThis would allow more common requirements to be merged. For example:\n\nA1\u20111 through A1\u20117 could become common requirements (A1\u20118 to A1\u201110 could stay as requirements for the agent\u2011to\u2011tool use case).\n\nB1\u20112 through B1\u20116 are also common requirements (B1\u20115 and A1\u20113 could be merged).\n\nB2\u20111, B2\u20112, B2\u20113 are also common requirements.\n\nIn the current structure, the number of truly common requirements feels relatively small, and many requirements appear to be use\u2011case\u2011specific.",
       "createdAt": "2026-05-21T12:11:12Z",
-      "updatedAt": "2026-05-22T10:05:23Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-12-03T07:38:10Z",
+      "closedAt": "2026-12-03T07:38:10Z",
+      "comments": [
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "The draft has been restructured since this was raised: 4.1 is now the base case, and the later use cases build on it. Closing. Please open a new issue if something specific remains.",
+          "createdAt": "2026-12-03T07:38:10Z",
+          "updatedAt": "2026-12-03T07:38:10Z"
+        }
+      ]
     },
     {
       "number": 67,
       "id": "I_kwDOSIVa8M8AAAABDZupfQ",
       "title": "Replay protection requirement needs to be discussed",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/67",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "tireddy2",
-      "authorAssociation": "CONTRIBUTOR",
+      "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "It is common for all the use cases. ",
       "createdAt": "2026-05-26T09:59:23Z",
-      "updatedAt": "2026-08-31T17:56:24Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T07:45:57Z",
+      "closedAt": "2026-12-03T07:45:57Z",
       "comments": [
         {
           "author": "tyche-dev",
@@ -736,6 +752,13 @@
           "body": "Suggested text for the editors, following the agentproto discussion:\n\n> The recipient is required to retain the state needed to detect reuse for at least as long as the authorization or delegation artifact can be accepted, and a repeated presentation is required not to cause the authorized action instance to be performed more than once.\n\nThis makes the bounded acceptance interval\u2019s relationship to retained anti-replay state explicit, while avoiding an impossible requirement to infer whether an identical duplicate was benign or adversarial.",
           "createdAt": "2026-08-31T17:56:24Z",
           "updatedAt": "2026-08-31T17:56:24Z"
+        },
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks. CMN-3 now requires protection against replay. How replay is detected is left to the mechanisms that provide it (TLS, WIMSE, OAuth). ",
+          "createdAt": "2026-12-03T07:45:57Z",
+          "updatedAt": "2026-12-03T07:45:57Z"
         }
       ]
     },
@@ -744,31 +767,39 @@
       "id": "I_kwDOSIVa8M8AAAABgA42qQ",
       "title": "Coverage and Overlap of the use cases in Sections 4.2\u20134.5",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/83",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "NiYuan224",
       "authorAssociation": "NONE",
       "assignees": [],
       "labels": [],
       "body": "I suggest clarifying the boundaries between these use cases and explaining how they can be combined. This would help reduce overlap while explicitly covering multi-hop delegation without task decomposition and authorization checkpoints without an orchestrator.\n\n- Section 4.2: No change suggested. This section describes an orchestrator decomposing a task into subtasks and delegating them to other agents.\n\n- Section 4.3: The current description ties authorization checkpoints to an orchestrator-based workflow. However, an agent can also pause and request authorization in a simple multi-hop delegation chain(A \u2192 B \u2192 C without task decomposition or an orchestrator.  I suggest retaining the current example and adding a brief example of an authorization checkpoint in a multi-hop delegation chain without an orchestrator to clarify the broader applicability.\n\n- Section 4.4: This section combines task decomposition with multi-hop delegation, which seems to overlap with Section 4.2. I suggest focusing the example on multi-hop delegation alone: A delegates a task to B, and B delegates the same task onward to C without splitting the task into subtasks.\nThe section could then explain how this pattern combines with Section 4.2: an orchestrator distributes subtasks, and the receiving agents delegate them further. This would cover both standalone delegation chains and their combination with task decomposition. We could also consider swapping Sections 4.3 and 4.4, so that both delegation patterns are introduced before authorization checkpoints.\n\n- Section 4.5: The second topology allows direct exchanges between participating agents, which distinguishes it from Section 4.2. For the first topology, where all communication goes through the coordinator, does exchanging reasoning outputs over multiple rounds introduce additional protocol requirements, or is it a different application workflow using the same communication mechanisms as Section 4.2?\nIf the requirements are the same, I suggest presenting the coordinator-mediated topology as another example in Section 4.2, while focusing Section 4.5 on direct exchanges between participating agents and any additional protocol requirements they introduce.\n\nI think these changes could make the use cases more distinct, reduce unnecessary overlap, and help avoid gaps in coverage, while explaining how the patterns can be combined.\n\nThis is just my understanding of the draft, so please let me know if I\u2019ve missed or misunderstood anything.\n",
       "createdAt": "2026-11-17T11:19:04Z",
-      "updatedAt": "2026-11-17T11:19:04Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-12-03T07:54:15Z",
+      "closedAt": "2026-12-03T07:54:15Z",
+      "comments": [
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks. On your three points:\n\na) Authorization checkpoints are an exchange between the delegating agent and the agent it delegated to. B2-1 and B2-2 apply at any hop, with or without an orchestrator.\nb) The 4.4 example combines splitting a request with a delegation chain on purpose. It builds on 4.2, and its additional requirements come from the chain.\nc) Agreed. The cooperative reasoning use case added no requirement beyond 4.2 and 4.4, so it has been removed.",
+          "createdAt": "2026-12-03T07:54:15Z",
+          "updatedAt": "2026-12-03T07:54:15Z"
+        }
+      ]
     },
     {
       "number": 84,
       "id": "I_kwDOSIVa8M8AAAABgLbnvQ",
       "title": "Section 4.3: add the case where the invoker withdraws permission between checkpoints",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/84",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "kareemn",
       "authorAssociation": "NONE",
       "assignees": [],
       "labels": [],
       "body": "Following up on my comment at the mic during the agentproto session at IETF 127.\n\nSection 4.3 covers authorization at checkpoints the delegated agent asks for. I propose adding one scenario to it: the invoker withdraws permission between checkpoints while the delegated agent is unreachable. With the current text, the agent keeps acting until it reconnects.\n\n## Proposed addition to the description (4.3.1)\n\n> Between checkpoints, the invoker may withdraw permission, including while the delegated agent is unreachable. The delegated agent then stops acting until it can confirm that its authorization is still current. How long the agent can go without that confirmation is set by the deployment: short for a payment, longer for a research task.\n\n## Proposed addition to the interaction flow (4.3.2)\n\nAdd one step between checkpoints that repeats: the orchestrator confirms to the agent that its authorization is still current. If the agent can't get that confirmation, it pauses.\n\n```\n+---------------------+                        +------------+\n| Orchestrator Agent  |---Task Delegation----->|            |\n|                     |<--Progress Notif.------|            |\n|                     |---Authz Confirmation-->|  Agent(s)  |\n|                     |<--Authz Checkpoint-----|            |\n|                     |---Authz Response------>|            |\n|                     |<--Result Reporting-----|            |\n+---------------------+                        +------------+\n```\n\n## Proposed addition to the example (4.3.3)\n\nA new step between steps 2 and 3:\n\n> The closure agent loses contact with the orchestrator. While it is out of contact, the user tells the banking assistant to stop the closure. The closure agent can't confirm that its authorization is still current, so it stops before transferring the remaining balance (B2-7). When contact returns, it learns that the closure was withdrawn.\n\n## Proposed requirement (new, after B2-6)\n\n| REQ-ID | Description | Tag |\n|--------|-------------|-----|\n| B2-7 (proposed) | A delegated agent is required to stop acting when it cannot confirm that its authorization is still current, and to resume only after confirming it. | Security, Dialog |\n\n## Why the existing text doesn't cover this\n\n| Existing text | What it does | Why it misses this scenario |\n|---|---|---|\n| CMN-10 | Revocation propagates down the delegation chain. | It is a message that has to arrive. An unreachable agent never receives it. |\n| CMN-11 | Supports a dialog lifetime that can be changed. | Expiry ends the dialog. Nothing asks for the authorization to be confirmed again. |\n| CMN-12 | Rejects a dialog change that can't be confirmed as authorized. | It applies only when something about the dialog changes. |\n| B1-7, B1-8 | Check for revocation when a dialog resumes. | The check happens only on resume, after the agent has kept acting. |\n| B2-4 | Halts the subtask when a checkpoint gets no response. | It applies only after the agent asks for a checkpoint. |\n| B3-5 | The delegating agent halts when the delegated agent is unavailable. | Only the delegating side halts. The delegated agent keeps going. |\n\n## Scope\n\nThis doesn't propose a mechanism. Confirming the authorization itself stays with the OAuth and WIMSE work, as Section 5 already says. A lease that whoever authorized the task renews is one way to meet B2-7. The requirement leaves the mechanism open.\n\nThe scenario also applies to a delegation chain without an orchestrator (see #83). There, the confirmation comes from the hop that delegated the task.\n",
       "createdAt": "2026-11-17T21:24:50Z",
-      "updatedAt": "2026-12-01T04:59:59Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T08:02:42Z",
+      "closedAt": "2026-12-03T08:02:42Z",
       "comments": [
         {
           "author": "Schemo512",
@@ -783,6 +814,20 @@
           "body": "Supporting B2-7, with one addition about what the halt leaves behind.\n\nWhen an agent stops because it cannot confirm its authorization is current, that stop is itself an event in the dialog: the agent held authority, could not confirm it, and did not act. If the dialog record shows only the actions taken, the halt is invisible, and a later reviewer sees a gap they cannot explain.\n\nSo the use case should carry one more element: the dialog record shows the authorization state at each checkpoint, and where an agent halted under B2-7, it shows the halt and its reason. That is not an audit data structure. It is the dialog's own account of why it paused, and it is what makes the requirement checkable: a reviewer can tell the difference between an agent that stopped because it could not confirm authorization and an agent that never checked.\n\nThe interval matters too. The actions taken between the last confirmed checkpoint and the withdrawal are the contested ones in any later dispute, and the record should let a reviewer bound that interval: last confirmation, withdrawal, halt.\n\nStephen D. Smith, AeP Labs",
           "createdAt": "2026-12-01T04:59:58Z",
           "updatedAt": "2026-12-01T04:59:58Z"
+        },
+        {
+          "author": "girishkvs",
+          "authorAssociation": "NONE",
+          "body": "@kareemn One comment on the window the deployment allows before the agent stops - I think the actions the agent takes there should be reported as taken under authorization it could not confirm, not as authorized. CMN-12 and B1-8 already make that split for a check that could not be completed, so this applies the same rule between checkpoints.\n",
+          "createdAt": "2026-12-03T02:31:13Z",
+          "updatedAt": "2026-12-03T02:31:13Z"
+        },
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks. Revocation notification along the chain is covered by CMN-10. For an agent that is out of contact, the authorization has to be checked when it is used. That is an OAuth requirement, now listed in Section 5, and the 4.3 example shows both cases. Suspension and restoration are handled by the authorization system, and recording the halt is auditing, which is out of scope. ",
+          "createdAt": "2026-12-03T08:02:42Z",
+          "updatedAt": "2026-12-03T08:02:42Z"
         }
       ]
     },
@@ -791,31 +836,39 @@
       "id": "I_kwDOSIVa8M8AAAABgLbo8w",
       "title": "Section 4.4: add the organization running an agent in the chain, which can pause that agent's side",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/85",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "kareemn",
       "authorAssociation": "NONE",
       "assignees": [],
       "labels": [],
       "body": "Following up on my comment at the mic during the agentproto session at IETF 127.\n\nSection 4.4 has every agent in the chain run by a different provider, each in its own administrative domain. Every party in the use case is an agent in the chain. I propose adding one party: the organization that runs one of those agents. It can see a problem with its own agent, but it isn't a participant in the dialog.\n\n## Proposed addition to the description (4.4.1)\n\n> When the chain crosses organizations, the organization running one of its agents may detect a problem, such as a prompt injection, and need to pause that agent's side of the dialog, even though the organization is not a participant. The other participants need to see that the agent was paused, and why, so they don't treat the pause as a failure and retry or delegate elsewhere.\n\n## Proposed addition to the interaction flow (4.4.2)\n\nAdd a box for the organization running Agent-3, with a pause arrow into Agent-3. Agent-3's peers see the pause and its reason.\n\n```\n  +------------------+\n  | Initiating Agent |\n  +------------------+\n      |         |\n      v         v\n +--------+  +--------+  pause   +--------------+\n |Agent-2 |  |Agent-3 |<---------| Organization |\n +--------+  +--------+          | running      |\n      |          |               | Agent-3      |\n      v          v               +--------------+\n +--------+  +--------+\n |Agent-4 |  | Tools  |\n +--------+  +--------+\n```\n\n## Proposed addition to the example (4.4.3)\n\nA new step after step 2:\n\n> The recruitment agency sees its sourcing agent behaving unexpectedly after reading a profile from the job board. The agency is not a participant in the dialog, but it runs the sourcing agent, so it pauses the sourcing agent's side (B3-11). The hiring agent receives the pause with a reason saying the operator paused the agent (B3-12). It doesn't read the pause as a timeout, so it doesn't retry or delegate the search to another agency.\n\n## Proposed requirements (new, after B3-10)\n\n| REQ-ID | Description | Tag |\n|--------|-------------|-----|\n| B3-11 (proposed) | A party that is not a participant in a dialog, but has authority over one of its participants, is required to be able to cause that participant to pause its side of the dialog. | Dialog, Security |\n| B3-12 (proposed) | Such a pause is required to carry a reason the other participants can see, distinct from timeout, transport failure, and authorization failure. | Dialog, Transport |\n\n## Why the existing text doesn't cover this\n\n| Existing text | What it does | Why it misses this scenario |\n|---|---|---|\n| Section 4 intro | Says cross-domain operation adds authentication, authorization, and privacy requirements. | Doesn't cover each domain keeping control over its own agent while a dialog is running. |\n| B3-2 | Any agent can identify who originally authorized the task. | It identifies a party, but gives no party outside the chain a way to act. |\n| Section 4.3 | The orchestrator may relay authorization requests to the invoker. | Approval flows only up the chain, to the invoker. |\n| CMN-11, CMN-12 | Dialog changes are made and checked by participants. | Only participants can affect a dialog. |\n| CMN-5, B5-1 | Errors distinguish authentication, authorization, timeout, internal, validation, and translation failures. | No reason means \"paused by a party with authority\", so peers may retry. |\n| B3-10 | Cancellation and termination propagate along the chain. | Cancellation ends the subtask. A pause keeps it so it can resume, and the party that pauses isn't in the chain. |\n\n## Scope\n\nThis doesn't propose a mechanism. How the organization proves its authority over its agent stays with the OAuth and WIMSE work, as Section 5 already says. Two existing pieces help: B3-9 propagates dialog context along the chain, so the organization can find the affected dialog, and the Section 4.6 mediator, which validates requests before invoking anything, is a natural place to enforce the pause.\n\nThe same party exists in Section 4.5 (an organization running one of the reasoning agents) and in Section 4.6 (the operator behind the gateway). Starting with 4.4 keeps the change small.\n",
       "createdAt": "2026-11-17T21:24:51Z",
-      "updatedAt": "2026-11-17T21:24:51Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-12-03T08:04:15Z",
+      "closedAt": "2026-12-03T08:04:15Z",
+      "comments": [
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks. Pausing an agent is under the control of the organization that runs it and does not involve the protocol. The other participants see the agent as unavailable (B3-2), which the draft already covers. No new requirement arises.",
+          "createdAt": "2026-12-03T08:04:15Z",
+          "updatedAt": "2026-12-03T08:04:15Z"
+        }
+      ]
     },
     {
       "number": 86,
       "id": "I_kwDOSIVa8M8AAAABiw5gyg",
       "title": "Address IETF 127 feedback on task-level detail and architectural assumptions",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/86",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "tireddy2",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "The IETF 127 session raised the following points:\n\na) Tasks: the document should not go into task-level detail. Requirements should refer to the dialog and requests in progress, without defining tasks or task state.\nb) Architectural assumptions: requirements should state needs, not mechanisms. B3-9, B5-3 and B1-6 prescribe carrying or linking dialogs, identifiers and messages. The Linked Dialog definition, the \"Dialog Context and Task Context\" subsection and the Introduction also presume an architecture.\nc) Other WGs: requirements that belong to OAuth and WIMSE (B3-2 to B3-4, B3-6 to B3-8, CMN-8, CMN-10) should be attributed to that work rather than stated as protocol requirements.\nd) Duplicates: B2-1 duplicates B1-4, and B2-4 is covered by CMN-5, B2-2 and B2-5.\ne) Section 6: the A2A and MCP gaps should be stated with the related requirements, including real-time media.\nf) Section 7: the sentence relating dialog identifiers to audit records relates to audit work and should be removed.",
       "createdAt": "2026-11-26T13:42:38Z",
-      "updatedAt": "2026-11-26T13:54:07Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T08:06:21Z",
+      "closedAt": "2026-12-03T08:06:21Z",
       "comments": [
         {
           "author": "tireddy2",
@@ -823,6 +876,13 @@
           "body": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/pull/87",
           "createdAt": "2026-11-26T13:54:07Z",
           "updatedAt": "2026-11-26T13:54:07Z"
+        },
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Addressed in #87.",
+          "createdAt": "2026-12-03T08:06:21Z",
+          "updatedAt": "2026-12-03T08:06:21Z"
         }
       ]
     },
@@ -831,31 +891,39 @@
       "id": "I_kwDOSIVa8M8AAAABix6Iaw",
       "title": "Add description on the main motivations for agentproto",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/88",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "zaheduzzaman",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "During the meeting we received comments that the document was not clear about the motivations for agentproto that is not available in the current industry initiatives. Also, the use cases does not describe the requirements of multi-modality.\n\nWe should perhaps add a section as motivations and also highlight the User/principle to agent and agent to agent communication can be multi-modal. ",
       "createdAt": "2026-11-26T14:39:55Z",
-      "updatedAt": "2026-11-26T14:39:55Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-12-03T08:19:43Z",
+      "closedAt": "2026-12-03T08:19:43Z",
+      "comments": [
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Section 6 is now titled \"Motivation: Gaps in Existing Protocols\". It describes what existing protocols do not provide, including real-time multimodal exchange, which the 4.1 example now shows.",
+          "createdAt": "2026-12-03T08:16:30Z",
+          "updatedAt": "2026-12-03T08:16:30Z"
+        }
+      ]
     },
     {
       "number": 89,
       "id": "I_kwDOSIVa8M8AAAABi9vI5Q",
       "title": "No use case shows revocation or authorization change",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/89",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "tireddy2",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "CMN-10, CMN-12 and B1-7 cover revocation and authorization changes, but no use case shows either happening during a dialog. Add one across a delegation chain.",
       "createdAt": "2026-11-27T06:37:50Z",
-      "updatedAt": "2026-12-01T04:57:19Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T10:04:15Z",
+      "closedAt": "2026-12-03T10:04:15Z",
       "comments": [
         {
           "author": "arkadeo-netizen",
@@ -863,6 +931,13 @@
           "body": "Here is the use case I believe the requirements are missing.\n\nA user delegates a task to an agent: assemble a purchase, with a spending limit and a set of permitted vendors. That agent delegates subtasks down a chain: one hop gathers quotes, another holds the payment credential, a third places the order. The dialog runs over minutes or hours, across several checkpoints.\n\nMid-dialog, the user's authorization changes. The spending limit is cut, or one vendor is withdrawn, or the delegation is revoked outright because the user sees something they did not intend. The change is real at the source. But nothing in the dialog carries it to the downstream hops, and the hop holding the payment credential acts on the authority it was given at the start: broader than the authority that exists at the moment it acts.\n\nThree things the use case should make concrete for CMN-10, CMN-12, and B1-7:\n\n1. Authorization state is per-action and time-varying. It is not established once when the dialog opens, and a credential presented at the final hop proves who delegated, not what is currently authorized.\n2. A downstream hop needs a way to learn that the authorization it is acting under has changed, or to re-confirm it before acting, when the action is consequential.\n3. After the fact, the dialog record should show which actions ran under which authorization state. Without that, a reviewer cannot distinguish an action that was authorized when taken from one that ran on stale authority, and the two look identical.\n\nHappy to draft this as use-case text for the document if the editors want it in that form.\n\nStephen D. Smith, AeP Labs",
           "createdAt": "2026-12-01T04:57:19Z",
           "updatedAt": "2026-12-01T04:57:19Z"
+        },
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks, Stephen, see https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/pull/95. The 4.3 example now shows a revocation: the user withdraws the authorization before the transfer, and the closure agent is notified and does not carry out the transfer (CMN-10).\n\nOn your points:\n\na) Authorization is checked each time it is used (Section 5).\nb) Agents are notified of a revocation (CMN-10).\nc) Auditing is out of scope",
+          "createdAt": "2026-12-03T10:04:15Z",
+          "updatedAt": "2026-12-03T10:04:15Z"
         }
       ]
     },
@@ -871,32 +946,48 @@
       "id": "I_kwDOSIVa8M8AAAABi9vt1A",
       "title": "No use case with participants of different modalities",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/90",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "tireddy2",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "A1-4, A1-5 and A1-10 cover multiple modalities, but no use case shows participants with different modalities (for example text-only, voice and video), or a modality change during a dialog. Extend an existing use case, such as 4.1, or add one.",
       "createdAt": "2026-11-27T06:38:43Z",
-      "updatedAt": "2026-11-27T06:38:43Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-12-03T10:02:27Z",
+      "closedAt": "2026-12-03T10:02:27Z",
+      "comments": [
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Fixed in https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/pull/95",
+          "createdAt": "2026-12-03T10:02:27Z",
+          "updatedAt": "2026-12-03T10:02:27Z"
+        }
+      ]
     },
     {
       "number": 91,
       "id": "I_kwDOSIVa8M8AAAABi9xBcA",
       "title": "Real-time and notification requirements exclude agent-to-tool",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/91",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "tireddy2",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "A1-4 (real-time audio and video) and A1-6 (notifications while a request is in progress) apply only to App/Agent-to-Agent. Tools may also produce real-time streams or send notifications for long-running operations. Extend both to agent-to-tool.",
       "createdAt": "2026-11-27T06:40:37Z",
-      "updatedAt": "2026-11-27T06:40:37Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-12-03T10:02:14Z",
+      "closedAt": "2026-12-03T10:02:14Z",
+      "comments": [
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Fixed in https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/pull/95",
+          "createdAt": "2026-12-03T10:02:14Z",
+          "updatedAt": "2026-12-03T10:02:14Z"
+        }
+      ]
     },
     {
       "number": 92,
@@ -910,7 +1001,7 @@
       "labels": [],
       "body": "The use cases assume two-party dialogs. Whether a dialog shared by more than two participants is needed is unresolved. Collect use cases that need it, and update the draft once the WG decides.",
       "createdAt": "2026-11-27T06:41:01Z",
-      "updatedAt": "2026-12-01T12:48:04Z",
+      "updatedAt": "2026-12-01T14:12:51Z",
       "closedAt": null,
       "comments": [
         {
@@ -926,6 +1017,13 @@
           "body": "Thanks Stephen. What is the use case? Please describe the participants, what they are doing, and why they need to share one dialog rather than each having a two-party dialog with a hub.",
           "createdAt": "2026-12-01T12:48:04Z",
           "updatedAt": "2026-12-01T12:48:04Z"
+        },
+        {
+          "author": "arkadeo-netizen",
+          "authorAssociation": "NONE",
+          "body": "Thank you. Here is the case concretely.\n\nParticipants: three agents in one working dialog, each acting for a different principal.\n\n1. A buyer's procurement agent, mandated to place and amend a purchase order within a budget.\n2. A supplier's sales agent, mandated to quote prices and commit delivery dates.\n3. A logistics agent, mandated to book carriage against the delivery dates the supplier commits.\n\nWhat they are doing: coordinating one order whose terms are mutually conditional. The price depends on the delivery date, the carriage booking depends on both, and the buyer's acceptance depends on the total. Each participant acts on the others' statements directly: the logistics agent books against the supplier's date, the buyer accepts against the supplier's price and the carrier's confirmation.\n\nMid-dialog, the supplier's principal withdraws the sales agent's mandate to commit delivery dates (a capacity freeze). Its mandate to quote prices stands, and the other two mandates are untouched. The dialog continues. But the delivery date committed before the withdrawal was committed by a then-authorized participant, and the revised date proposed after it was not a commitment at all, however it reads in the transcript. The logistics agent deciding whether to rebook, and the buyer deciding whether the order still meets its terms, need to know which regime each supplier statement was made under.\n\nWhy one shared dialog rather than three two-party dialogs with a hub:\n\nFirst, the commitments are conditional on each other, not on a relay. If the hub passes the supplier's date to the logistics agent, the hub becomes the apparent source of a commitment it did not make and cannot stand behind. In the shared dialog each statement is attributable to its maker, under its maker's mandate at the time it was made.\n\nSecond, divergence is only visible in the shared record. In the hub arrangement, the withdrawal is a fact in the supplier-hub dialog. The logistics agent and the buyer keep acting on the earlier date with no way to learn that the regime changed, because nothing in their own dialogs records it. In the shared dialog, the change of one participant's authorization state is an event in the same record the others are relying on.\n\nThird, the record is the deliverable. Read afterward, the shared dialog shows three overlapping authorizations, where each contribution was made under which of them, and where one of them changed. Three bilateral records show three conversations, and the fact that decides the dispute, that the date was committed before the withdrawal and the revision after it, appears in none of them whole.\n\nI am glad to put this into the draft's use-case format if that helps.",
+          "createdAt": "2026-12-01T14:12:51Z",
+          "updatedAt": "2026-12-01T14:12:51Z"
         }
       ]
     },
@@ -934,15 +1032,15 @@
       "id": "I_kwDOSIVa8M8AAAABjDoABQ",
       "title": "Section 4.6: routing on request content must not decide whether the mediator validates",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/93",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "colinmcnamara",
       "authorAssociation": "NONE",
       "assignees": [],
       "labels": [],
       "body": "Section 4.6.1 lets a mediator route a request \"based on the content and context of the request\" and, separately, \"validate agent requests before invocation\". The architecture \"allows access control ... to be applied uniformly at the mediation layer.\" None of that says what stays true when routing also decides whether the validation runs.\n\nA disclosed gateway bug illustrates the failure mode (GHSA-xr66-pq9r-2c8j, in vLLM Semantic Router). One trigger was a client-supplied header that matched a route; a catch-all route rule triggered it with no client input. The route's configuration retargeted the component that applied policy, so requests reached the backend with none of that policy evaluated. The fix was a configuration rename.\n\n## Proposed addition to the description (4.6.1), after the validation paragraph\n\n> When the mediator both routes and validates, routing, including routing on information the requesting agent supplies, selects the target but does not decide whether the mediator validates the request against the authorization and side-effect checks that apply to that target.\n\n## Why the existing text doesn't cover this\n\n| Existing text | What it does | Why it misses this |\n|---|---|---|\n| 4.6.1, \"allows ... to be applied uniformly at the mediation layer\" | Names a capability of the architecture | Not a property the text says survives when the mediator also routes |\n| 4.6.1, validation paragraph | The mediator may check the action against the granted authorization and for unintended or irreversible side effects | Says the check may exist, not that route selection can't skip it |\n| CMN-4 | A participant that receives an out-of-scope request rejects it with a scope-violation error | The bypassed check here is the mediator's validation, not a delegated-scope decision |\n| B5-1 | Requires error types for validation failure (side effects) and translation failure, distinct from authorization failure | Reporting, not whether validation runs |\n| Section 5 (as revised in #87) | Credential verification at time of use and scope narrowing at each hop, via OAuth and WIMSE, kept separate from the dialog protocol | Authorization checks; the question here is whether route selection can skip the mediator's own validation |\n\n## Scope\n\nA clarification in the description, no mechanism and no new requirement row, since the document is moving away from requirement rows. Different targets may carry different checks.",
       "createdAt": "2026-11-27T13:39:52Z",
-      "updatedAt": "2026-12-01T12:50:26Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T08:19:30Z",
+      "closedAt": "2026-12-03T08:19:30Z",
       "comments": [
         {
           "author": "tireddy2",
@@ -950,6 +1048,30 @@
           "body": "Thanks Colin. Agreed that route selection must not bypass a mediator's validation, but this is implementation guidance for a mediator rather than a use case need, and it adds no requirement. It would fit the security considerations of the architecture or protocol work.",
           "createdAt": "2026-12-01T12:50:26Z",
           "updatedAt": "2026-12-01T12:50:26Z"
+        }
+      ]
+    },
+    {
+      "number": 94,
+      "id": "I_kwDOSIVa8M8AAAABkuGaoA",
+      "title": "Section 4.3: actions between checkpoints aren't signaled when the agent cannot confirm its authorization",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/94",
+      "state": "CLOSED",
+      "author": "girishkvs",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "Draft Version: draft-ietf-agentproto-usecases-requirements-00 (`6ef72ce`)\n\n### Summary\n\nCMN-12 and B1-8 require a participant to tell a check that failed from one that could not be completed, and to signal the reason, but only for a change to the dialog and a resumption. In Section 4.3 a delegated agent keeps acting between checkpoints, and no requirement covers the actions it takes while it cannot confirm its authorization.\n\nFound while reading #84.\n\n### Steps to Reproduce\n\n1. The orchestrator delegates the account closure in the Section 4.3 example.\n2. While the closure agent is cancelling standing payments (step 2 of the example), it loses contact with the orchestrator, and the user withdraws permission.\n3. The closure agent keeps acting until it reconnects.\n\n### Actual Behaviour\n\nNo requirement covers the actions in step 3. [CMN-12](https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/blob/6ef72cef27ba8ac352330aa26d53e467cfa64655/draft-ietf-agentproto-usecases-requirements.md?plain=1#L247) applies to a change to the dialog and [B1-8](https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/blob/6ef72cef27ba8ac352330aa26d53e467cfa64655/draft-ietf-agentproto-usecases-requirements.md?plain=1#L471) to a resumption, so on the dialog these actions look the same as actions taken under confirmed authorization.\n\n### Expected Behaviour\n\nThe dialog signals that an action was taken while the agent could not confirm its authorization, as CMN-12 and B1-8 already do for a change and a resumption.\n\n### Notes\n\nThe check itself stays with the OAuth and WIMSE Working Groups ([L822-L824](https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/blob/6ef72cef27ba8ac352330aa26d53e467cfa64655/draft-ietf-agentproto-usecases-requirements.md?plain=1#L822-L824)). This asks only for the dialog-side signal, which L822 already treats as a dialog management requirement for CMN-12, B1-7 and B1-8. It is not an audit record ([L844](https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/blob/6ef72cef27ba8ac352330aa26d53e467cfa64655/draft-ietf-agentproto-usecases-requirements.md?plain=1#L844)). #84 proposes that the agent stop when it cannot confirm its authorization; this covers what it does before it stops.\n\n### Impact\n\nAny delegated task that keeps running between checkpoints, such as the multi-day closure workflow in Section 4.3. The orchestrator can't tell an action taken under confirmed authorization from one taken after the user may have withdrawn it.",
+      "createdAt": "2026-12-03T02:30:52Z",
+      "updatedAt": "2026-12-03T08:19:19Z",
+      "closedAt": "2026-12-03T08:19:19Z",
+      "comments": [
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks. Section 5 requires an authorization to be verified as still valid at the time of use, so an action after a withdrawal is not performed. How the check is done is left to OAuth. Recording which actions ran under which authorization is auditing, which is out of scope.",
+          "createdAt": "2026-12-03T08:19:19Z",
+          "updatedAt": "2026-12-03T08:19:19Z"
         }
       ]
     }
@@ -4587,28 +4709,28 @@
       "id": "PR_kwDOSIVa8M8AAAABLO1tfA",
       "title": "Add a new UC on user dialog",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/pull/77",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "Lionel-971",
       "authorAssociation": "NONE",
       "assignees": [],
       "labels": [],
       "body": "According to the deployment models, a UC is added to illustrate user dialogs and possible related requirements, even if the user interface design is explicitly out of scope.  ",
       "createdAt": "2026-10-28T10:11:30Z",
-      "updatedAt": "2026-11-16T06:10:31Z",
+      "updatedAt": "2026-12-03T08:28:34Z",
       "baseRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
       "baseRefName": "main",
       "baseRefOid": "118e3955dedfcf3a99bab65a8ef182934c6f966a",
       "headRepository": "Lionel-971/agentic-ai-ucreq2",
       "headRefName": "UC-user-dialog",
       "headRefOid": "0781685f0c70086281a660d44f5e7a1df9e45bd7",
-      "closedAt": null,
+      "closedAt": "2026-12-03T08:28:33Z",
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [
         {
           "author": "tireddy2",
-          "authorAssociation": "CONTRIBUTOR",
+          "authorAssociation": "COLLABORATOR",
           "body": "Thanks Lionel. Adding a human to an existing dialog is multi-party, which is out of scope. A2-1 and A2-4 concern authentication and authorization; these are better raised in the OAuth WG, where draft-chen-oauth-agent-authz-use-cases covers agent authorization use cases: see https://datatracker.ietf.org/doc/draft-chen-oauth-agent-authz-use-cases/\r\n\r\nAn agent handing a task to a human is delegation, already covered by the delegation use case and B3-9, since the human can act as the delegated agent. ",
           "createdAt": "2026-10-30T08:08:16Z",
           "updatedAt": "2026-10-30T08:08:16Z"
@@ -4622,10 +4744,17 @@
         },
         {
           "author": "tireddy2",
-          "authorAssociation": "CONTRIBUTOR",
+          "authorAssociation": "COLLABORATOR",
           "body": "Thanks Lionel. A correction to my earlier comment: multi-party is not out of scope by the charter. A human joining an existing dialog, and a human in the loop more generally, are not covered by the current draft and need to be discussed in the WG. They will be discussed at IETF 127.\r\n\r\nResuming from another device is covered by A1-11, and terminating a dialog by CMN-11. Authenticating and authorizing a human participant is expected to be addressed in the OAuth work.",
           "createdAt": "2026-11-16T06:10:31Z",
           "updatedAt": "2026-11-16T06:10:31Z"
+        },
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "A human joining an existing dialog is a multi-party dialog. Whether there is a use case for multi-party dialogs is yet to be agreed in the WG, and is being discussed in #92. Please bring this use case there.",
+          "createdAt": "2026-12-03T08:28:33Z",
+          "updatedAt": "2026-12-03T08:28:33Z"
         }
       ],
       "reviews": []
@@ -4635,28 +4764,28 @@
       "id": "PR_kwDOSIVa8M8AAAABLO48NA",
       "title": "Add a UC on realtime agent",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/pull/78",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "Lionel-971",
       "authorAssociation": "NONE",
       "assignees": [],
       "labels": [],
       "body": "Add a use case on Interactive Real-Time Agent Session to highlight specific requirements on low latency as required in 6G system",
       "createdAt": "2026-10-28T10:15:32Z",
-      "updatedAt": "2026-11-16T06:12:39Z",
+      "updatedAt": "2026-12-03T08:29:22Z",
       "baseRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
       "baseRefName": "main",
       "baseRefOid": "118e3955dedfcf3a99bab65a8ef182934c6f966a",
       "headRepository": "Lionel-971/agentic-ai-ucreq2",
       "headRefName": "UC-realtime",
       "headRefOid": "0a7e338558e66291168cbf319bf15924dd6853a2",
-      "closedAt": null,
+      "closedAt": "2026-12-03T08:29:22Z",
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [
         {
           "author": "tireddy2",
-          "authorAssociation": "CONTRIBUTOR",
+          "authorAssociation": "COLLABORATOR",
           "body": "Thanks Lionel. The example adds an agent to a call between two users, which is multi-party and out of scope. Real-time modalities such as voice and video are already covered by the single-agent use case (A1-4, A1-5); latency and transport bindings are for the protocol work.",
           "createdAt": "2026-10-30T08:10:37Z",
           "updatedAt": "2026-10-30T08:10:37Z"
@@ -4670,10 +4799,10 @@
         },
         {
           "author": "tireddy2",
-          "authorAssociation": "CONTRIBUTOR",
-          "body": "Thanks Lionel. A correction to my earlier comment: multi-party is not out of scope by the charter. An agent joining a call between two users is a multi-party use case, which needs to be discussed in the WG, and it will be discussed at IETF 127.\r\nOn latency: low-latency real-time audio and video are covered by A1-4. The latency added by dialog management depends on how the protocol is designed, and any new message adds some latency and processing at the peers. Keeping that low is a consideration for the protocol work.",
+          "authorAssociation": "COLLABORATOR",
+          "body": "An agent joining a call between two users is a multi-party dialog. Whether there is a use case for multi-party dialogs is yet to be agreed in the WG, and is being discussed in #92. Please bring this use case there. Low-latency real-time audio and video are covered by A1-4. ",
           "createdAt": "2026-11-16T06:12:39Z",
-          "updatedAt": "2026-11-16T06:12:39Z"
+          "updatedAt": "2026-12-03T08:29:16Z"
         }
       ],
       "reviews": []
@@ -4802,31 +4931,38 @@
       "id": "PR_kwDOSIVa8M8AAAABN0u-ZA",
       "title": "Extend the single-agent use case with live interaction refinements",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/pull/82",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "Yanmei-Liu",
       "authorAssociation": "NONE",
       "assignees": [],
       "labels": [],
       "body": "A client can continue a live dialog while its camera stops, an earlier response is interrupted, or an associated tool operation continues. A delayed annotation for an earlier view can still arrive after the user changes the camera's view. The example makes these situations explicit within the existing single-user client-to-agent model.\n\nThis change follows the organization of Section 4.1: a short addition to the description, a live example alongside travel booking, and a separate requirements table within Protocol Requirements. The glasses/phone and embodied-operation variants illustrate changes of sources and output recipients, and the distinction between conversational output and tool operations.\n\nThe example builds on the existing streaming, modality, cancellation, device-continuation, and dialog-resumption requirements. Five application/profile refinements address source and observation associations, response controls and their outcomes, source availability and observation validity, device/output-recipient changes, and application recovery. The requirements retain the necessary control and state semantics, including completion races, delayed updates, and reconciliation after resumption. A Responsibility column distinguishes these application requirements from common dialog lifecycle and correlation. Responses represented as tasks reuse the existing cancellation mechanisms, and uncertain operation outcomes follow Section 4.2.\n\nThe security additions apply the existing protection and authorization requirements to source data, private output, and controller operations, and describe association, replay, control-authority, and resource considerations.\n\nThe structure follows the original draft:\n\n- Section 4.1.1: a short live-task addition to the description.\n- Section 4.1.3.2: a live interaction example with device and operation variants.\n- Section 4.1.4.1: five application/profile refinements, with references to existing requirements and an explicit responsibility column.\n- Section 8: additional live-interaction security considerations.\n\nThe only new informative reference is the contributing Live Agent draft. Identifier encodings, message formats, latency budgets, transport selection, and binding mechanisms are left to subsequent protocol work.\n\nValidation: Markdown-to-RFCXML conversion and HTML/TXT rendering pass. The abstract and all 50 existing requirement rows are preserved. LIVE-1 through LIVE-5 have distinct identifiers and valid internal references.\n",
       "createdAt": "2026-11-09T10:50:55Z",
-      "updatedAt": "2026-11-11T10:28:57Z",
+      "updatedAt": "2026-12-03T08:24:38Z",
       "baseRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
       "baseRefName": "main",
       "baseRefOid": "fc0f63ed41200d4e47cc28f1505483a1384885a6",
       "headRepository": "Yanmei-Liu/agentic-ai-ucreq2",
       "headRefName": "live-agent-use-cases",
       "headRefOid": "e5a8b71ed2825205c478ee3b95da1dd04359e70c",
-      "closedAt": null,
+      "closedAt": "2026-12-03T08:24:37Z",
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [
         {
           "author": "tireddy2",
-          "authorAssociation": "CONTRIBUTOR",
+          "authorAssociation": "COLLABORATOR",
           "body": "Thanks @Yanmei-Liu for the PR and the mapping against -07.\r\n\r\nLIVE-1 to LIVE-5 are, as the PR states, requirements on the application protocol or profile. Their protocol-level aspects are mostly covered in the draft:\r\n\r\n- LIVE-1 (associating output with the input it refers to): the dialog context is preserved across modality transformation (A1-10) and protocol translation (B5-3). Linking output to a specific frame or time range within a task is defined by the application.\r\n- LIVE-2 (stopping a response in progress): the client cancels the task that produces the response (A1-2).\r\n- LIVE-3 (changes in available input, such as the camera being switched off): covered by CMN-11, which includes changes to the active modalities, and CMN-12, which verifies that such a change is authorized.\r\n- LIVE-4 (device versus participant changes): continuing a dialog from the same client application on another device is covered by A1-11, and a change to the dialog is verified as authorized before it is accepted (CMN-12). Devices attached to one client, such as glasses paired with a phone, are internal to the client application.\r\n- LIVE-5 (state after a dialog resumes): resumption and its checks are covered by B1-6 to B1-8.\r\n\r\nThe PR raises questions on task handling within a dialog: identifying the task in each message, reporting the outcome of a cancellation, and requesting the outcome of a task after an interruption. The answers depend on whether a dialog carries one task or several, which is a question for the WG. I plan to raise it at IETF 127 and update the draft based on the discussion.",
           "createdAt": "2026-11-11T10:28:57Z",
           "updatedAt": "2026-11-11T10:28:57Z"
+        },
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks for the contribution. The draft no longer goes into task-level detail, following the feedback at IETF 127, and LIVE-1 to LIVE-5 are application requirements. Their protocol-level parts are covered by existing requirements (A1-2, A1-4, A1-5, A1-9, A1-10, B1-6), and the 4.1 example now shows a live change of modality.",
+          "createdAt": "2026-12-03T08:24:37Z",
+          "updatedAt": "2026-12-03T08:24:37Z"
         }
       ],
       "reviews": []
@@ -4836,24 +4972,26 @@
       "id": "PR_kwDOSIVa8M8AAAABSH7Tcg",
       "title": "Address comments received during IETF-127",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/pull/87",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "tireddy2",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "",
       "createdAt": "2026-11-26T13:50:24Z",
-      "updatedAt": "2026-11-30T07:40:08Z",
+      "updatedAt": "2026-12-03T07:14:53Z",
       "baseRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
       "baseRefName": "main",
       "baseRefOid": "6ef72cef27ba8ac352330aa26d53e467cfa64655",
       "headRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
       "headRefName": "tireddy2-patch-21",
-      "headRefOid": "b95576b933645277b80fd95bd0d75d5ad3227970",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "bb1d0c772aecbecfd62390d704427e63672e5812",
+      "closedAt": "2026-12-03T07:14:53Z",
+      "mergedAt": "2026-12-03T07:14:53Z",
+      "mergedBy": "tireddy2",
+      "mergeCommit": {
+        "oid": "98a157e2ea4a649b6b847d0059a6f373ae0d3a4c"
+      },
       "comments": [
         {
           "author": "Pjhopper13",
@@ -4978,6 +5116,32 @@
           ]
         }
       ]
+    },
+    {
+      "number": 95,
+      "id": "PR_kwDOSIVa8M8AAAABTzqwWQ",
+      "title": "Address other comments from the WG",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/pull/95",
+      "state": "OPEN",
+      "author": "tireddy2",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-03T10:01:40Z",
+      "updatedAt": "2026-12-03T10:01:52Z",
+      "baseRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
+      "baseRefName": "main",
+      "baseRefOid": "98a157e2ea4a649b6b847d0059a6f373ae0d3a4c",
+      "headRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
+      "headRefName": "tireddy2-patch-22",
+      "headRefOid": "6a3712124cbbe5ae1d1497d26bc6904b83fe0750",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }

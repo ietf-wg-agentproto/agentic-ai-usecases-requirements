@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-03T23:18:20.290398+00:00",
+  "timestamp": "2026-12-06T05:24:56.312504+00:00",
   "repo": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
   "labels": [
     {
@@ -5129,7 +5129,7 @@
       "labels": [],
       "body": "",
       "createdAt": "2026-12-03T10:01:40Z",
-      "updatedAt": "2026-12-03T10:01:52Z",
+      "updatedAt": "2026-12-04T05:46:03Z",
       "baseRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
       "baseRefName": "main",
       "baseRefOid": "98a157e2ea4a649b6b847d0059a6f373ae0d3a4c",
@@ -5141,7 +5141,48 @@
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOSIVa8M8AAAABcGVOrg",
+          "commit": {
+            "abbreviatedOid": "6a37121"
+          },
+          "author": "girishkvs",
+          "authorAssociation": "NONE",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-03T23:44:27Z",
+          "updatedAt": "2026-12-03T23:44:33Z",
+          "comments": [
+            {
+              "originalPosition": 176,
+              "body": "#87 dropped \"including when the authorization information is unavailable or may no longer be current\" from this section, so now nothing says what happens when the check at the time of use cannot be completed. I think we can add \"and not using them when that check fails or cannot be completed\", same as CMN-12 and B1-8 do for a change and a resumption.",
+              "createdAt": "2026-12-03T23:44:27Z",
+              "updatedAt": "2026-12-03T23:44:33Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOSIVa8M8AAAABcJj1qQ",
+          "commit": {
+            "abbreviatedOid": "6a37121"
+          },
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-04T05:45:53Z",
+          "updatedAt": "2026-12-04T05:45:53Z",
+          "comments": [
+            {
+              "originalPosition": 176,
+              "body": "Thanks. Verifying at the time of use already means that a credential or authorization that fails the check, or cannot be checked, is not used. How the check is done is left to OAuth and WIMSE.",
+              "createdAt": "2026-12-04T05:45:53Z",
+              "updatedAt": "2026-12-04T05:45:53Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -5,9 +5,9 @@
 Agent Communication Protocols                                   T. Reddy
 Internet-Draft                                                 Z. Sarker
 Intended status: Informational                                     Nokia
-Expires: 6 June 2027                                              K. Yao
+Expires: 11 June 2027                                             K. Yao
                                                             China Mobile
-                                                         3 December 2026
+                                                         8 December 2026
 
 
                  Agentic AI Use Cases and Requirements
@@ -45,7 +45,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 June 2027.
+   This Internet-Draft will expire on 11 June 2027.
 
 Copyright Notice
 
@@ -88,17 +88,13 @@ Table of Contents
        4.4.2.  Interaction Flow
        4.4.3.  Example
        4.4.4.  Additional Protocol Requirements
-     4.5.  Cooperative Reasoning and Consensus Formation
+     4.5.  Tool, Data, and API Mediation Between Agents
        4.5.1.  Description
        4.5.2.  Interaction Flow
        4.5.3.  Example
-     4.6.  Tool, Data, and API Mediation Between Agents
-       4.6.1.  Description
-       4.6.2.  Interaction Flow
-       4.6.3.  Example
-       4.6.4.  Additional Protocol Requirements
+       4.5.4.  Additional Protocol Requirements
    5.  Relationship to OAuth and WIMSE Work
-   6.  Existing Protocols and Gaps
+   6.  Motivation: Gaps in Existing Protocols
    7.  Accountability and Auditing
    8.  Security Considerations
    9.  IANA Considerations
@@ -237,8 +233,8 @@ Table of Contents
    |        | between all communicating parties.     |                |
    +--------+----------------------------------------+----------------+
    | CMN-3  | All protocol traffic is required to be | Security       |
-   |        | encrypted and integrity-protected in   |                |
-   |        | transit.                               |                |
+   |        | encrypted, integrity-protected, and    |                |
+   |        | protected against replay in transit.   |                |
    +--------+----------------------------------------+----------------+
    | CMN-4  | A participant that receives a request  | Security       |
    |        | exceeding or contradicting the         |                |
@@ -335,7 +331,7 @@ Table of Contents
    user's device and an agent (Section 4.1), agents hosted by different
    organizations or service providers (Section 4.4), and agents reached
    through a mediator such as a network operator's agent gateway
-   (Section 4.6).
+   (Section 4.5).
 
 4.1.  Single Agent Request
 
@@ -397,7 +393,8 @@ Table of Contents
 
    3.  The user picks a flight.  The agent calls the airline's booking
        tool with a credential showing that the user authorized the
-       booking, without the user's airline credentials (Section 5).
+       booking, without the user's airline credentials (Section 5).  The
+       booking tool notifies the agent when the ticket is issued (A1-6).
 
    4.  The agent returns the booking confirmation, and the app
        terminates the dialog (CMN-11).
@@ -405,6 +402,12 @@ Table of Contents
    If the user abandons a search before step 3, the app cancels that
    request (A1-2).  The dialog continues, and the user can start a new
    search in it without starting over.
+
+   While a search is in progress, the user switches from typing to
+   speaking.  The app and the agent agree to add real-time audio to the
+   dialog (A1-4, A1-5).  The fare search tool accepts only text, so the
+   agent converts the user's speech to text for it, keeping the dialog
+   context (A1-9).
 
 4.1.4.  Protocol Requirements
 
@@ -442,8 +445,8 @@ Table of Contents
    |        | agent processing           |                |            |
    |        | failure.                   |                |            |
    +--------+----------------------------+----------------+------------+
-   | A1-4   | The protocol is required   | App/Agent-to-  | Transport  |
-   |        | to support multiple        | Agent          |            |
+   | A1-4   | The protocol is required   | Both           | Transport  |
+   |        | to support multiple        |                |            |
    |        | modalities for both        |                |            |
    |        | input and output,          |                |            |
    |        | including real-time        |                |            |
@@ -456,10 +459,11 @@ Table of Contents
    |        | change, the modalities     |                |            |
    |        | they use.                  |                |            |
    +--------+----------------------------+----------------+------------+
-   | A1-6   | The protocol is required   | App/Agent-to-  | Transport  |
-   |        | to support agent-          | Agent          |            |
-   |        | initiated notifications    |                |            |
-   |        | to the client while a      |                |            |
+   | A1-6   | The protocol is required   | Both           | Transport  |
+   |        | to allow an agent or       |                |            |
+   |        | tool handling a request    |                |            |
+   |        | to send notifications to   |                |            |
+   |        | the requester while the    |                |            |
    |        | request is in progress.    |                |            |
    +--------+----------------------------+----------------+------------+
    | A1-7   | The protocol is required   | Agent-to-Tool  | Transport, |
@@ -692,6 +696,10 @@ Table of Contents
 
    5.  The closure agent completes the transfer and reports the result.
 
+   If the user withdraws the authorization before the transfer, the
+   closure agent is notified and does not carry out the transfer (CMN-
+   10).
+
 4.3.4.  Additional Protocol Requirements
 
    This use case builds on the requirements defined for Section 4.2 and
@@ -845,87 +853,9 @@ Table of Contents
 
                                   Table 5
 
-4.5.  Cooperative Reasoning and Consensus Formation
+4.5.  Tool, Data, and API Mediation Between Agents
 
 4.5.1.  Description
-
-   A set of peer agents is tasked with analyzing a shared problem
-   independently and exchanging intermediate reasoning outputs to
-   converge on a collective conclusion.  An orchestrator agent
-   distributes the problem to all participating agents, collects their
-   reasoning outputs, and drives the convergence process across multiple
-   rounds until a consensus conclusion is reached.  Unlike Section 4.4,
-   all agents work on the same problem rather than different sub-
-   requests.
-
-   Two communication topologies are possible.  In the first, agents
-   communicate only through the orchestrator, which acts as the central
-   hub for all message exchange.  In the second, agents may also
-   communicate directly with each other to exchange intermediate
-   reasoning outputs without routing through the orchestrator agent.
-   The second topology introduces the same multi-hop authorization
-   requirements defined in Section 4.4.
-
-4.5.2.  Interaction Flow
-
-   The orchestrator-mediated topology:
-
-                   +--------------------+
-                   | Orchestrator agent |
-                   +--------------------+
-                     /      |      \
-                    v       v       v
-              +--------+ +--------+ +--------+
-              |Agent-1 | |Agent-2 | |Agent-3 |
-              +--------+ +--------+ +--------+
-
-   The direct agent-to-agent topology:
-
-                    +--------------------+
-                    | Orchestrator agent |
-                    +--------------------+
-                    /          |         \
-                   v           v          v
-              +-------+     +-------+     +-------+
-              |Agent-1| <-> |Agent-2| <-> |Agent-3|
-              +-------+     +-------+     +-------+
-                  ^                           ^
-                  |___________________________|
-
-4.5.3.  Example
-
-   A research team uses a multi-agent research assistant [COSCIENTIST]
-   to propose hypotheses for a research goal.  A supervisor agent,
-   acting as the orchestrator, distributes the goal to generation agents
-   that propose hypotheses, a reflection agent that reviews them, and a
-   ranking agent that ranks them.
-
-                    +------------------+
-                    | Supervisor agent |
-                    +------------------+
-                     /       |        \
-                    v        v         v
-           +------------+ +------------+ +---------+
-           | Generation | | Reflection | | Ranking |
-           |   agents   | |   agent    | |  agent  |
-           +------------+ +------------+ +---------+
-
-   1.  The supervisor establishes a separate dialog with each agent and
-       sends it the research goal.
-
-   2.  The generation agents propose hypotheses independently.
-
-   3.  The reflection agent reviews each hypothesis, and the ranking
-       agent ranks them.  The supervisor shares the results with all
-       agents for the next round.
-
-   4.  After several rounds, the supervisor returns the top-ranked
-       hypotheses to the research team and terminates the dialog (CMN-
-       11).
-
-4.6.  Tool, Data, and API Mediation Between Agents
-
-4.6.1.  Description
 
    In many multi-agent deployments, access to external resources such as
    APIs, databases, enterprise systems, or hardware interfaces is
@@ -964,7 +894,7 @@ Table of Contents
    This pattern is reflected in the MCP server architecture defined in
    [MCP] and the agent routing patterns discussed in [A2A].
 
-4.6.2.  Interaction Flow
+4.5.2.  Interaction Flow
 
           +--------------+
           |    Agent     |
@@ -980,7 +910,7 @@ Table of Contents
    | Agent-1 | | Tool   |  | Agent-2 |
    +--------+ +---------+  +--------+
 
-4.6.3.  Example
+4.5.3.  Example
 
    A mobile network operator runs an agent gateway through which
    authorized third-party agents use network agents.  A concert
@@ -1004,7 +934,7 @@ Table of Contents
    4.  After the concert, the organizer's agent terminates the dialog
        (CMN-11).
 
-4.6.4.  Additional Protocol Requirements
+4.5.4.  Additional Protocol Requirements
 
     +========+==========================================+============+
     | REQ-ID | Description                              | Tag        |
@@ -1032,8 +962,8 @@ Table of Contents
 
    Security for agent communication reuses existing work:
 
-   *  TLS: encryption, integrity protection, and peer authentication on
-      each hop (CMN-2, CMN-3).
+   *  TLS: encryption, integrity protection, replay protection, and peer
+      authentication on each hop (CMN-2, CMN-3).
 
    *  WIMSE: agent identity and credentials, and signed requests and
       responses across intermediaries, so that a removed or modified hop
@@ -1055,8 +985,9 @@ Table of Contents
 
       -  authorizing an individual action (B2-3, B2-4).
 
-   *  OAuth and WIMSE: carrying credentials, and verifying them at the
-      time of use (CMN-8).
+   *  OAuth and WIMSE: carrying credentials and authorizations,
+      verifying them at the time of use, and detecting their replay
+      (CMN-3, CMN-8).
 
    The dialog management protocol relies on this work and does not
    itself verify identity or authorization.  It is required to:
@@ -1074,7 +1005,7 @@ Table of Contents
       authorization check fails or cannot be completed (CMN-12, B1-7,
       B1-8).
 
-6.  Existing Protocols and Gaps
+6.  Motivation: Gaps in Existing Protocols
 
    [A2A] groups related tasks under a context identifier, and [MCP]
    groups the requests between one client and one server under a
@@ -1161,10 +1092,6 @@ Informative References
 
    [AUTOGEN]  "AutoGen: A Framework for Multi-Agent Conversation", n.d.,
               <https://microsoft.github.io/autogen/stable/>.
-
-   [COSCIENTIST]
-              Google DeepMind, "Accelerating scientific discovery with
-              Co-Scientist", n.d., <https://arxiv.org/abs/2502.18864>.
 
    [LANGCHAIN]
               "LangChain Agent Framework", n.d.,

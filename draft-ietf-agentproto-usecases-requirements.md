@@ -451,7 +451,7 @@ run by different providers.
 
 An orchestrator agent delegates a long-running request to other agents.
 The delegated agent processes the request autonomously and sends progress
-notifications to the orchestrator. At any certain point one or more delegated
+notifications to the orchestrator. At a certain point one or more delegated
 agents pause and request explicit authorization from the orchestrator
 before proceeding further. The orchestrator may relay this authorization
 request to the invoker (user or agent) or resolve it autonomously based on policy.
@@ -503,6 +503,8 @@ agent, which runs a workflow that can take several days.
 
 If the user withdraws the authorization before the transfer, the
 closure agent is notified and does not carry out the transfer (CMN-10).
+If the orchestrator does not answer the checkpoint request, the closure
+agent does not carry out the transfer.
 
 ### Additional Protocol Requirements {#b2-protocol-requirements}
 
@@ -660,9 +662,9 @@ in [MCP] and the agent routing patterns discussed in [A2A].
        +--------------+
        /       |       \
       v        v        v
-+--------+ +---------+  +--------+
-| Agent-1 | | Tool   |  | Agent-2 |
-+--------+ +---------+  +--------+
++---------+ +--------+ +---------+
+| Agent-1 | |  Tool  | | Agent-2 |
++---------+ +--------+ +---------+
 ~~~
 
 ### Example
@@ -722,10 +724,14 @@ Security for agent communication reuses existing work:
   - conveying the identity of the entity that originally authorized the
     request;
 
+  - determining whether that entity still holds the authority it
+    delegated;
+
   - authorizing an individual action (B2-3, B2-4).
 
 - OAuth and WIMSE: carrying credentials and authorizations, verifying
-  them at the time of use, and detecting their replay (CMN-3, CMN-8).
+  them at the time of use, not using them when that check fails or
+  cannot be completed, and detecting their replay (CMN-3, CMN-8).
 
 The dialog management protocol relies on this work and does not itself
 verify identity or authorization. It is required to:
@@ -786,8 +792,8 @@ document.
 # Security Considerations {#security}
 
 Security considerations are addressed throughout this document via
-the Identity, Authentication, and Delegation requirements defined
-for each use case.
+the security, authentication, and authorization requirements
+defined for each use case.
 
 Agent identity information is considered to be sensitive, particularly
 in multi-domain deployments. Use of persistent identifiers across

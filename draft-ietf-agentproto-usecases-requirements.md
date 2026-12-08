@@ -47,12 +47,6 @@ informative:
     title: "Agentic AI Use Cases"
     target: https://datatracker.ietf.org/doc/draft-scrm-aiproto-usecases
 
-  COSCIENTIST:
-    title: "Accelerating scientific discovery with Co-Scientist"
-    author:
-      - org: Google DeepMind
-    target: https://arxiv.org/abs/2502.18864
-
   TR23801-01:
     title: "Study on Architecture for 6G System"
     author:
@@ -209,7 +203,7 @@ Each per-use-case requirement is tagged with one or more of the following protoc
 |--------|-------------|-----|
 | CMN-1  | The protocol is required to support any client application to communicate with any agent service. | Authentication |
 | CMN-2  | Mutual authentication is required between all communicating parties. | Authentication |
-| CMN-3  | All protocol traffic is required to be encrypted and integrity-protected in transit. | Security |
+| CMN-3  | All protocol traffic is required to be encrypted, integrity-protected, and protected against replay in transit. | Security |
 | CMN-4  | A participant that receives a request exceeding or contradicting the delegated authorization scope is required to reject it with a structured error that identifies a scope violation, distinct from other authorization failures (CMN-5). | Security |
 | CMN-5  | Structured error responses are required, distinguishing at minimum: authentication failure, authorization failure, request validation failure, timeout, and internal error. | Transport |
 | CMN-6  | The protocol is required to provide a means to signal the priority of a request, so that time-critical requests can be scheduled ahead of lower-priority ones. | Transport |
@@ -316,7 +310,8 @@ tool run by an airline, in a different administrative domain.
 3. The user picks a flight. The agent calls the airline's booking
    tool with a credential showing that the user authorized the
    booking, without the user's airline credentials
-   ({{relationship-oauth-wimse}}).
+   ({{relationship-oauth-wimse}}). The booking tool notifies the
+   agent when the ticket is issued (A1-6).
 
 4. The agent returns the booking confirmation, and the app terminates
    the dialog (CMN-11).
@@ -324,6 +319,12 @@ tool run by an airline, in a different administrative domain.
 If the user abandons a search before step 3, the app cancels that request
 (A1-2). The dialog continues, and the user can start a new search in
 it without starting over.
+
+While a search is in progress, the user switches from typing to
+speaking. The app and the agent agree to add real-time audio to the
+dialog (A1-4, A1-5). The fare search tool accepts only text, so the
+agent converts the user's speech to text for it, keeping the dialog
+context (A1-9).
 
 ### Protocol Requirements {#a1-protocol-requirements}
 
@@ -339,9 +340,9 @@ interface each applies to.
 | A1-1  | The protocol is required to support incremental streaming of agent output, allowing partial results to be delivered to the client before the agent has completed processing. | App/Agent-to-Agent | Transport |
 | A1-2  | The protocol is required to allow the client to cancel a request that is in progress. | App/Agent-to-Agent | Transport |
 | A1-3  | The protocol is required to define structured error message types that distinguish at minimum: transport failure, tool invocation failure, and agent processing failure. | Both | Transport |
-| A1-4  | The protocol is required to support multiple modalities for both input and output, including real-time audio and video with low latency. | App/Agent-to-Agent | Transport |
+| A1-4  | The protocol is required to support multiple modalities for both input and output, including real-time audio and video with low latency. | Both | Transport |
 | A1-5  | The participants in a dialog are required to be able to agree on, and change, the modalities they use. | Both | Dialog, Transport |
-| A1-6  | The protocol is required to support agent-initiated notifications to the client while a request is in progress. | App/Agent-to-Agent | Transport |
+| A1-6  | The protocol is required to allow an agent or tool handling a request to send notifications to the requester while the request is in progress. | Both | Transport |
 | A1-7  | The protocol is required to support concurrent invocation of multiple tools to serve a single request, where tools may be operated by distinct providers across different administrative domains, each with independent authentication and authorization requirements. | Agent-to-Tool | Transport, Security |
 | A1-8  | The protocol is required to support bulk transfer of large data between communicating parties, applicable to both agent-to-tool and agent-to-agent interactions. | Both | Transport |
 | A1-9 | The protocol is required to preserve the dialog context when a participant transforms data from one modality to another, such as audio to text. | App/Agent-to-Agent | Dialog |
@@ -500,6 +501,9 @@ agent, which runs a workflow that can take several days.
 
 5. The closure agent completes the transfer and reports the result.
 
+If the user withdraws the authorization before the transfer, the
+closure agent is notified and does not carry out the transfer (CMN-10).
+
 ### Additional Protocol Requirements {#b2-protocol-requirements}
 
 This use case builds on the requirements defined for {{orchestrator-agent}}
@@ -602,90 +606,6 @@ and introduces additional requirements specific to multi-hop delegation chains.
 | B3-4 | The protocol is required to propagate cancellation of a delegated request, and termination of a dialog, along the delegation chain, and to report to the party that initiated it whether the cancellation or termination took effect further down the chain, or that this could not be determined. | Dialog |
 | B3-5 | A delegated request is required not to be delegated back to an agent that is already in its delegation chain. | Dialog |
 
-## Cooperative Reasoning and Consensus Formation {#cooperative-reasoning}
-
-### Description
-
-A set of peer agents is tasked with analyzing a shared problem
-independently and exchanging intermediate reasoning outputs to
-converge on a collective conclusion. An orchestrator agent distributes
-the problem to all participating agents, collects their reasoning
-outputs, and drives the convergence process across multiple rounds
-until a consensus conclusion is reached. Unlike
-{{peer-collaborative}}, all agents work on the same problem rather
-than different sub-requests.
-
-Two communication topologies are possible. In the first, agents
-communicate only through the orchestrator, which acts as the central
-hub for all message exchange. In the second, agents may also
-communicate directly with each other to exchange intermediate
-reasoning outputs without routing through the orchestrator agent. The
-second topology introduces the same multi-hop authorization
-requirements defined in {{peer-collaborative}}.
-
-### Interaction Flow
-
-The orchestrator-mediated topology:
-
-~~~
-                +--------------------+
-                | Orchestrator agent |
-                +--------------------+
-                  /      |      \
-                 v       v       v
-           +--------+ +--------+ +--------+
-           |Agent-1 | |Agent-2 | |Agent-3 |
-           +--------+ +--------+ +--------+
-~~~
-
-The direct agent-to-agent topology:
-
-~~~
-                 +--------------------+
-                 | Orchestrator agent |
-                 +--------------------+
-                 /          |         \
-                v           v          v
-           +-------+     +-------+     +-------+
-           |Agent-1| <-> |Agent-2| <-> |Agent-3|
-           +-------+     +-------+     +-------+
-               ^                           ^
-               |___________________________|
-~~~
-
-### Example
-
-A research team uses a multi-agent research assistant [COSCIENTIST] to
-propose hypotheses for a research goal. A supervisor agent, acting as
-the orchestrator, distributes the goal to generation agents that
-propose hypotheses, a reflection agent that reviews them, and a
-ranking agent that ranks them.
-
-~~~
-                 +------------------+
-                 | Supervisor agent |
-                 +------------------+
-                  /       |        \
-                 v        v         v
-        +------------+ +------------+ +---------+
-        | Generation | | Reflection | | Ranking |
-        |   agents   | |   agent    | |  agent  |
-        +------------+ +------------+ +---------+
-~~~
-
-1. The supervisor establishes a separate dialog with each agent and
-   sends it the research goal.
-
-2. The generation agents propose hypotheses independently.
-
-3. The reflection agent reviews each hypothesis, and the ranking agent
-   ranks them. The supervisor shares the results with all agents for
-   the next round.
-
-4. After several rounds, the supervisor returns the top-ranked
-   hypotheses to the research team and terminates the dialog
-   (CMN-11).
-
 ## Tool, Data, and API Mediation Between Agents {#tool-mediation}
 
 ### Description
@@ -781,8 +701,8 @@ capacity at the venue during the concert.
 
 Security for agent communication reuses existing work:
 
-- TLS: encryption, integrity protection, and peer authentication on each
-  hop (CMN-2, CMN-3).
+- TLS: encryption, integrity protection, replay protection, and peer
+  authentication on each hop (CMN-2, CMN-3).
 
 - WIMSE: agent identity and credentials, and signed requests and
   responses across intermediaries, so that a removed or modified hop is
@@ -804,8 +724,8 @@ Security for agent communication reuses existing work:
 
   - authorizing an individual action (B2-3, B2-4).
 
-- OAuth and WIMSE: carrying credentials, and verifying them at the time
-  of use (CMN-8).
+- OAuth and WIMSE: carrying credentials and authorizations, verifying
+  them at the time of use, and detecting their replay (CMN-3, CMN-8).
 
 The dialog management protocol relies on this work and does not itself
 verify identity or authorization. It is required to:
@@ -824,7 +744,7 @@ verify identity or authorization. It is required to:
   B1-8).
 
 
-# Existing Protocols and Gaps {#gaps}
+# Motivation: Gaps in Existing Protocols {#gaps}
 
 [A2A] groups related tasks under a context identifier, and [MCP]
 groups the requests between one client and one server under a session.

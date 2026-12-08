@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-06T05:24:56.312504+00:00",
+  "timestamp": "2026-12-08T09:27:59.215694+00:00",
   "repo": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
   "labels": [
     {
@@ -1001,7 +1001,7 @@
       "labels": [],
       "body": "The use cases assume two-party dialogs. Whether a dialog shared by more than two participants is needed is unresolved. Collect use cases that need it, and update the draft once the WG decides.",
       "createdAt": "2026-11-27T06:41:01Z",
-      "updatedAt": "2026-12-01T14:12:51Z",
+      "updatedAt": "2026-12-08T07:38:41Z",
       "closedAt": null,
       "comments": [
         {
@@ -1024,6 +1024,13 @@
           "body": "Thank you. Here is the case concretely.\n\nParticipants: three agents in one working dialog, each acting for a different principal.\n\n1. A buyer's procurement agent, mandated to place and amend a purchase order within a budget.\n2. A supplier's sales agent, mandated to quote prices and commit delivery dates.\n3. A logistics agent, mandated to book carriage against the delivery dates the supplier commits.\n\nWhat they are doing: coordinating one order whose terms are mutually conditional. The price depends on the delivery date, the carriage booking depends on both, and the buyer's acceptance depends on the total. Each participant acts on the others' statements directly: the logistics agent books against the supplier's date, the buyer accepts against the supplier's price and the carrier's confirmation.\n\nMid-dialog, the supplier's principal withdraws the sales agent's mandate to commit delivery dates (a capacity freeze). Its mandate to quote prices stands, and the other two mandates are untouched. The dialog continues. But the delivery date committed before the withdrawal was committed by a then-authorized participant, and the revised date proposed after it was not a commitment at all, however it reads in the transcript. The logistics agent deciding whether to rebook, and the buyer deciding whether the order still meets its terms, need to know which regime each supplier statement was made under.\n\nWhy one shared dialog rather than three two-party dialogs with a hub:\n\nFirst, the commitments are conditional on each other, not on a relay. If the hub passes the supplier's date to the logistics agent, the hub becomes the apparent source of a commitment it did not make and cannot stand behind. In the shared dialog each statement is attributable to its maker, under its maker's mandate at the time it was made.\n\nSecond, divergence is only visible in the shared record. In the hub arrangement, the withdrawal is a fact in the supplier-hub dialog. The logistics agent and the buyer keep acting on the earlier date with no way to learn that the regime changed, because nothing in their own dialogs records it. In the shared dialog, the change of one participant's authorization state is an event in the same record the others are relying on.\n\nThird, the record is the deliverable. Read afterward, the shared dialog shows three overlapping authorizations, where each contribution was made under which of them, and where one of them changed. Three bilateral records show three conversations, and the fact that decides the dispute, that the date was committed before the withdrawal and the revision after it, appears in none of them whole.\n\nI am glad to put this into the draft's use-case format if that helps.",
           "createdAt": "2026-12-01T14:12:51Z",
           "updatedAt": "2026-12-01T14:12:51Z"
+        },
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks Stephen. The supplier's agent can act as the hub, with a two-party dialog to each of the other agents. It knows when its own authority changes and can tell both. A shared multi-party dialog is not needed for this case.",
+          "createdAt": "2026-12-08T07:38:41Z",
+          "updatedAt": "2026-12-08T07:38:41Z"
         }
       ]
     },
@@ -1074,6 +1081,94 @@
           "updatedAt": "2026-12-03T08:19:19Z"
         }
       ]
+    },
+    {
+      "number": 96,
+      "id": "I_kwDOSIVa8M8AAAABmADksQ",
+      "title": "CMN-12: a third case, a check answered with information older than the participant accepts",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/96",
+      "state": "CLOSED",
+      "author": "frmoretto",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "CMN-12 asks a participant to tell a failed authorization check from one that could not be completed, and B1-8 does the same for resumption. There is a case between the two: the check is answered, but the information behind the answer is older than the participant accepts.\n\nExample: in a purchase approved at the first hop and placed at the third (the use case posted to the list on 21 November), the merchant's status check returns a cached mandate status from before the person revoked the mandate.\n\nCounted as a pass, the change goes through on stale authority. Counted as a failure, the participant reports a refusal that no authority gave.\n\nProposed addition to CMN-12, and the same to B1-8:\n\n> A check answered with information older than the participant accepts for this change is treated as not completed, and the reason signalled says so.\n\nAlternatively, it could be named as a third case that the participant is required to be able to tell apart.\n\nRelated: point 1 of the review of -00 on the list (7 December).",
+      "createdAt": "2026-12-07T11:46:25Z",
+      "updatedAt": "2026-12-08T07:10:33Z",
+      "closedAt": "2026-12-08T07:10:33Z",
+      "comments": [
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks. CMN-12 requires a participant to verify that a change is authorized at that time. A status too old to rely on does not show that, so the check cannot be completed, and CMN-12 and B1-8 already require rejecting the change and signalling the reason. Checking the authorization status, including whether it is recent enough, is done through OAuth, as listed in Section 5. I am closing this issue.\n\n",
+          "createdAt": "2026-12-08T07:10:33Z",
+          "updatedAt": "2026-12-08T07:10:33Z"
+        }
+      ]
+    },
+    {
+      "number": 97,
+      "id": "I_kwDOSIVa8M8AAAABmG27Rw",
+      "title": "B2-7: checkpoint request and response attributable and bound to each other",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/97",
+      "state": "CLOSED",
+      "author": "stafordtituss",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "**Section:** 4.3.4 (Long-Running Delegated Task with Authorization Checkpoint)\n\nB2-2 and B2-3 define the checkpoint request and its responses, and B2-5 says a response authorizes only the action in the request it answers. Nothing requires either message to be attributable to its sender, or the response to be bound to the request it answers. B2-5 can then be enforced live, but no party other than the two can later establish which action was approved.\n\nProposed new requirement:\n\n> **B2-7:** An authorization checkpoint request and its response are required to be attributable to the parties that sent them, and the response is required to be bound to the request it answers, including any modified parameters, so that a party other than the two can later establish which action was approved.\n\nSupported on the list by Francesco Marinoni Moretto for the commerce case (a merchant comparing the order it is about to charge with the basket and amount the person approved).\n\nThread: \"Review of draft-ietf-agentproto-usecases-requirements-00\", agentproto@ietf.org, 7 December 2026.\n",
+      "createdAt": "2026-12-07T17:35:55Z",
+      "updatedAt": "2026-12-08T07:32:33Z",
+      "closedAt": "2026-12-08T07:32:33Z",
+      "comments": [
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks. B2-3 already ties a checkpoint response to the checkpoint request it answers, and CMN-2 and CMN-3 authenticate and protect both messages. A downstream participant verifies the authorized action through OAuth (Section 5). Checking it afterwards, outside the dialog, is auditing, which is out of scope.",
+          "createdAt": "2026-12-08T07:32:33Z",
+          "updatedAt": "2026-12-08T07:32:33Z"
+        }
+      ]
+    },
+    {
+      "number": 98,
+      "id": "I_kwDOSIVa8M8AAAABmG29zg",
+      "title": "B3-9 and B5-3: retain the link between linked dialogs, without disclosing it to every participant",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/98",
+      "state": "CLOSED",
+      "author": "stafordtituss",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "**Sections:** 4.4.4 (B3-9), 4.6.4 (B5-3)\n\nWhen a participant creates a linked dialog (B3-9), or a mediator translates between protocols (B5-3), correlation across that boundary depends on the link being known to someone other than the participant that made it. Discussion on the list converged on a narrower requirement than disclosure: the creating participant or mediator retains the association, and an authorised party can obtain it later. A missing link reads as \"cannot determine\", not as \"no relationship\".\n\nProposed addition to B3-9:\n\n> When a participant creates a linked dialog, it is required to retain the association between the received and the new dialog context, so that an authorised party can later correlate them. The protocol is not required to disclose the received context to participants of the new dialog.\n\nand the same for B5-3, for the dialog contexts on each side of a translation. How the association is requested and exchanged afterwards could be left to the proposed AUDIT work.\n\nConverged text from the list (Kayode Elekula, Andrii Akhtanin, Francesco Marinoni Moretto, and me), 7 December 2026.\n",
+      "createdAt": "2026-12-07T17:35:57Z",
+      "updatedAt": "2026-12-08T07:33:20Z",
+      "closedAt": "2026-12-08T07:33:19Z",
+      "comments": [
+        {
+          "author": "tireddy2",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks. B3-3 and B5-3 already require that participants can correlate dialogs across each hop and across a mediator, without requiring the link to be disclosed to every participant. Retaining the link for a party outside the dialog to obtain later is auditing, which is out of scope.",
+          "createdAt": "2026-12-08T07:33:19Z",
+          "updatedAt": "2026-12-08T07:33:19Z"
+        }
+      ]
+    },
+    {
+      "number": 99,
+      "id": "I_kwDOSIVa8M8AAAABmG3AOw",
+      "title": "Section 5: the originating entity's own authority",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/99",
+      "state": "OPEN",
+      "author": "stafordtituss",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "**Section:** 5 (Relationship to OAuth and WIMSE Work)\n\nB3-8 lets a receiver check that authority narrows hop by hop, and CMN-10 covers explicit revocation along the chain. Neither covers the originating entity's own authority ending with nothing revoked: a role removed, an employment ended, a mandate that expires or reaches its ceiling. Every credential in the chain stays valid, so every check passes. This belongs to OAuth and WIMSE, as Section 5 says, but it should be named there so it doesn't fall between the groups.\n\nProposed sentence for Section 5:\n\n> B3-2 preserves the identity of the originating entity; whether that entity still holds the authority it delegated is a separate question, also expected to be addressed in the OAuth and WIMSE Working Groups.\n\nFrancesco's commerce case on the list gives the expiry and ceiling instances.\n",
+      "createdAt": "2026-12-07T17:35:59Z",
+      "updatedAt": "2026-12-07T17:35:59Z",
+      "closedAt": null,
+      "comments": []
     }
   ],
   "pulls": [
@@ -5122,24 +5217,26 @@
       "id": "PR_kwDOSIVa8M8AAAABTzqwWQ",
       "title": "Address other comments from the WG",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/pull/95",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "tireddy2",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "",
       "createdAt": "2026-12-03T10:01:40Z",
-      "updatedAt": "2026-12-04T05:46:03Z",
+      "updatedAt": "2026-12-08T06:52:29Z",
       "baseRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
       "baseRefName": "main",
       "baseRefOid": "98a157e2ea4a649b6b847d0059a6f373ae0d3a4c",
       "headRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
       "headRefName": "tireddy2-patch-22",
       "headRefOid": "6a3712124cbbe5ae1d1497d26bc6904b83fe0750",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-08T06:52:29Z",
+      "mergedAt": "2026-12-08T06:52:29Z",
+      "mergedBy": "tireddy2",
+      "mergeCommit": {
+        "oid": "4648bde614b34799fbde00eb04f1cdbeaea512fc"
+      },
       "comments": [],
       "reviews": [
         {

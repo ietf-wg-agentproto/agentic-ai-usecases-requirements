@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-08T09:27:59.215694+00:00",
+  "timestamp": "2026-12-10T12:34:39.264471+00:00",
   "repo": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
   "labels": [
     {
@@ -1001,7 +1001,7 @@
       "labels": [],
       "body": "The use cases assume two-party dialogs. Whether a dialog shared by more than two participants is needed is unresolved. Collect use cases that need it, and update the draft once the WG decides.",
       "createdAt": "2026-11-27T06:41:01Z",
-      "updatedAt": "2026-12-08T07:38:41Z",
+      "updatedAt": "2026-12-08T15:10:32Z",
       "closedAt": null,
       "comments": [
         {
@@ -1031,6 +1031,13 @@
           "body": "Thanks Stephen. The supplier's agent can act as the hub, with a two-party dialog to each of the other agents. It knows when its own authority changes and can tell both. A shared multi-party dialog is not needed for this case.",
           "createdAt": "2026-12-08T07:38:41Z",
           "updatedAt": "2026-12-08T07:38:41Z"
+        },
+        {
+          "author": "arkadeo-netizen",
+          "authorAssociation": "NONE",
+          "body": "Thank you. Telling both is not the point in dispute. A hub can relay a notice. The question is what the other parties are entitled to rely on, and what record decides it afterward.\n\nIf the supplier's agent is the hub, the notice of its own authority change reaches the buyer and the logistics agent only as that agent's assertion, in two separate dialogs. Neither recipient can tell from its own record whether the notice came before or after the delivery-date commitment the other recipient is acting on, because the commitment and the notice are not in one ordered record common to all three. The party whose authority changed is also the only source for the fact that it changed, and the only relay for it.\n\nThat is the case for the shared dialog, narrowly: not that a hub cannot pass messages, but that a change in one participant's authorization, mid-dialog, is an event the other participants need in the same record as the commitments it qualifies, attributable and ordered against them. Two bilateral dialogs give each party a different record, and the fact that decides a dispute, which statements were made before the withdrawal and which after, appears whole in none of them.\n\nIf the use case is stated at that level, as a requirement for a common, ordered record of authorization changes alongside the commitments they affect, I am glad to draft it in the use-case format.\n\nStephen D Smith, AeP Labs",
+          "createdAt": "2026-12-08T15:10:32Z",
+          "updatedAt": "2026-12-08T15:10:32Z"
         }
       ]
     },
@@ -1118,7 +1125,7 @@
       "labels": [],
       "body": "**Section:** 4.3.4 (Long-Running Delegated Task with Authorization Checkpoint)\n\nB2-2 and B2-3 define the checkpoint request and its responses, and B2-5 says a response authorizes only the action in the request it answers. Nothing requires either message to be attributable to its sender, or the response to be bound to the request it answers. B2-5 can then be enforced live, but no party other than the two can later establish which action was approved.\n\nProposed new requirement:\n\n> **B2-7:** An authorization checkpoint request and its response are required to be attributable to the parties that sent them, and the response is required to be bound to the request it answers, including any modified parameters, so that a party other than the two can later establish which action was approved.\n\nSupported on the list by Francesco Marinoni Moretto for the commerce case (a merchant comparing the order it is about to charge with the basket and amount the person approved).\n\nThread: \"Review of draft-ietf-agentproto-usecases-requirements-00\", agentproto@ietf.org, 7 December 2026.\n",
       "createdAt": "2026-12-07T17:35:55Z",
-      "updatedAt": "2026-12-08T07:32:33Z",
+      "updatedAt": "2026-12-08T18:00:25Z",
       "closedAt": "2026-12-08T07:32:33Z",
       "comments": [
         {
@@ -1127,6 +1134,13 @@
           "body": "Thanks. B2-3 already ties a checkpoint response to the checkpoint request it answers, and CMN-2 and CMN-3 authenticate and protect both messages. A downstream participant verifies the authorized action through OAuth (Section 5). Checking it afterwards, outside the dialog, is auditing, which is out of scope.",
           "createdAt": "2026-12-08T07:32:33Z",
           "updatedAt": "2026-12-08T07:32:33Z"
+        },
+        {
+          "author": "stafordtituss",
+          "authorAssociation": "NONE",
+          "body": "Thanks @tireddy2, understood. The after-the-fact side goes to the AUDIT discussion (for #98 too), where it's in scope.\n",
+          "createdAt": "2026-12-08T18:00:25Z",
+          "updatedAt": "2026-12-08T18:00:25Z"
         }
       ]
     },
@@ -5280,6 +5294,34 @@
           ]
         }
       ]
+    },
+    {
+      "number": 100,
+      "id": "PR_kwDOSIVa8M8AAAABVJXLqg",
+      "title": "Address comments from the WG",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/pull/100",
+      "state": "MERGED",
+      "author": "tireddy2",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-08T13:58:01Z",
+      "updatedAt": "2026-12-09T07:45:24Z",
+      "baseRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
+      "baseRefName": "main",
+      "baseRefOid": "4648bde614b34799fbde00eb04f1cdbeaea512fc",
+      "headRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
+      "headRefName": "tireddy2-patch-23",
+      "headRefOid": "a8cdce69ace02449fc558744db0d1f67d3d95747",
+      "closedAt": "2026-12-09T07:45:24Z",
+      "mergedAt": "2026-12-09T07:45:24Z",
+      "mergedBy": "tireddy2",
+      "mergeCommit": {
+        "oid": "5cfc2f3074680d80f3101118954901525e16000f"
+      },
+      "comments": [],
+      "reviews": []
     }
   ]
 }

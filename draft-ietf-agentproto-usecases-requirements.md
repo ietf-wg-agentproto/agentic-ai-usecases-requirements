@@ -213,6 +213,8 @@ Each per-use-case requirement is tagged with one or more of the following protoc
 | CMN-10 | When a previously granted authorization is revoked, the protocol is required to notify each agent along the delegation chain, so that affected agents stop using it. | Security |
 | CMN-11 | The protocol is required to support establishment, modification, and termination of a dialog, distinct from cancellation of a request within the dialog. Modification includes changes to the modalities or lifetime of the dialog. The protocol is required to support a dialog lifetime, after which the dialog is terminated. | Dialog |
 | CMN-12 | Before accepting a change to a dialog, a participant is required to be able to verify that the change is authorized at that time. If this check fails or cannot be completed, the participant is required to reject the change and signal the reason. It is required to be able to determine which of the two cases occurred. | Dialog, Security |
+| CMN-13 | Where a request depends on an authorization granted earlier or elsewhere in a delegation chain, the protocol is required to support carrying or referencing, in dialog metadata, the authorization state the request relies on, so that a receiving participant can relate the request to that state. An authority-maintained generation or epoch is one possible form of such a reference. The mechanism by which the authorization system maintains or checks the freshness of that state is outside the scope of the dialog protocol. | Dialog, Security |
+| CMN-14 | Where a participant verifies an authorization, the protocol is required to support distinguishing, in the verification status it signals, at least: an explicit denial; stale authorization evidence; and a verification that is unavailable or could not be completed (compare CMN-12 and B1-8). None of these statuses itself establishes that an authorization is currently valid. | Dialog, Security |
 
 ## Network-Layer Assumptions {#network-assumptions}
 
@@ -517,6 +519,7 @@ and introduces additional requirements specific to authorization checkpoints in 
 | B2-2 | The orchestrator is required to be able to approve the action, deny it, or approve it with changes. |  Transport, Security |
 | B2-3 | An authorization checkpoint response is required to authorize only the action in the request it answers, including any approved modification to that action, and not any different or later action. | Transport, Security |
 | B2-4 | The protocol is required to support authorization requested and granted at the granularity of a specific operation, so that a sensitive action is authorized individually rather than covered by a broad, pre-existing authorization. | Transport, Security |
+| B2-5 | The protocol is required to support correlating an authorization checkpoint response with the request it answers, identifying the authenticated participant that returned the response, and carrying or referencing the source of the decision, so that a decision relayed from the invoker can be distinguished from the responding participant's own policy decision, where that distinction is needed. | Transport, Security |
 
 ## Peer Collaborative Multi-Agent Problem Solving {#peer-collaborative}
 

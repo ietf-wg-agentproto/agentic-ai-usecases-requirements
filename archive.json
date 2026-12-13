@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-10T12:34:39.264471+00:00",
+  "timestamp": "2026-12-13T11:16:12.528754+00:00",
   "repo": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
   "labels": [
     {
@@ -1183,6 +1183,58 @@
       "updatedAt": "2026-12-07T17:35:59Z",
       "closedAt": null,
       "comments": []
+    },
+    {
+      "number": 101,
+      "id": "I_kwDOSIVa8M8AAAABnwz0VA",
+      "title": "Proposed requirements from the 12 December list discussion: authorization state reference (CMN-13), verification status (CMN-14), checkpoint decision source (B2-5)",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/101",
+      "state": "OPEN",
+      "author": "arjun2075",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "Following the discussion on the agentproto list on 12 December 2026, \"Architecture Q1: authorization freshness and checkpoint responses across hops\", I propose three requirements for the use-cases draft. The wording below restates, in this table's requirement register, the three candidate requirements proposed in my summary reply on the list; the substance is unchanged.\n\n- Original post: https://mailarchive.ietf.org/arch/msg/agentproto/864FEyktw6Im-W2kVbYnmNuTSwk/\n- Francesco Marinoni Moretto: https://mailarchive.ietf.org/arch/msg/agentproto/3V22UZ1tvWqUeSDqBC3cRqGer_g/\n- Kayode Elekula: https://mailarchive.ietf.org/arch/msg/agentproto/01u860C9jHmSrWqitvllB5kWCx8/\n- Summary reply: https://mailarchive.ietf.org/arch/msg/agentproto/GIzPNpE_3oD-Wyci26484WMeGCs/\n\n**CMN-13** (Section 3 table, after CMN-12): \"Where a request depends on an authorization granted earlier or elsewhere in a delegation chain, the protocol is required to support carrying or referencing, in dialog metadata, the authorization state the request relies on, so that a receiving participant can relate the request to that state. An authority-maintained generation or epoch is one possible form of such a reference. The mechanism by which the authorization system maintains or checks the freshness of that state is outside the scope of the dialog protocol.\" \u2014 The generation/epoch form is Francesco Marinoni Moretto's proposal in the thread.\n\n**CMN-14** (Section 3 table, after CMN-13): \"Where a participant verifies an authorization, the protocol is required to support distinguishing, in the verification status it signals, at least: an explicit denial; stale authorization evidence; and a verification that is unavailable or could not be completed (compare CMN-12 and B1-8). None of these statuses itself establishes that an authorization is currently valid.\" \u2014 The three-way distinction is Kayode Elekula's, in the thread and in his earlier list messages.\n\n**B2-5** (Section 4.3.4 table, after B2-4): \"The protocol is required to support correlating an authorization checkpoint response with the request it answers, identifying the authenticated participant that returned the response, and carrying or referencing the source of the decision, so that a decision relayed from the invoker can be distinguished from the responding participant's own policy decision, where that distinction is needed.\" \u2014 Kayode Elekula's formulation in the thread; placed in the B2 table because checkpoints appear in this draft only in the section 4.3 use case. If the editors prefer it as a common requirement, it can be moved without change of substance.\n\nThe requirements are scoped to what the dialog layer carries: they define no authorization or freshness mechanism, no business rules and no audit format, consistent with Section 5 and the charter. A draft pull request with the same text accompanies this issue for convenience. Offered for discussion at the 16 December interim and on the list; the wording and placement are the editors' to adjust.\n\nDraft pull request: https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/pull/102",
+      "createdAt": "2026-12-12T10:21:33Z",
+      "updatedAt": "2026-12-13T04:53:45Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "arjun2075",
+          "authorAssociation": "NONE",
+          "body": "Background and reasoning for these three rows: https://datatracker.ietf.org/doc/draft-garg-agentproto-authorization-freshness/",
+          "createdAt": "2026-12-12T11:17:57Z",
+          "updatedAt": "2026-12-12T11:17:57Z"
+        },
+        {
+          "author": "MattyIceMatrix",
+          "authorAssociation": "NONE",
+          "body": "Support for CMN-13 and CMN-14, with two bits of implementation experience in case they help before the 16 December interim. (Also sent to the list.)\n\n**CMN-13 (authorization state reference).** A reference is what makes the question decidable after the fact. I built a small checker for the case discussed on the SCITT list (a trust withdrawal and an agent acting the same day): when the withdrawal and the action sit in one append-only log, their order is fixed by the log. When they sit in separate logs, before/after can only be decided if the action carries a reference to the authority state it checked. Without one the honest answer is \"no verdict\". A hash of the authority's log head at the time of the check is one form of the generation/epoch Francesco proposed, and it has the extra property that a third party can verify it later. Synthetic example, CC0: https://github.com/MattyIceMatrix/vlc-1/blob/main/AUTHORIZED-AT.md\n\n**CMN-14 (verification status).** In an AI-governance gateway I maintain, the three-way distinction falls out naturally, and each refusal names its reason:\n- explicit denial: approval issued for another resource, already used, or revoked by an operator (naming who revoked it and when);\n- stale evidence: approval expired;\n- verification unavailable: no verification key configured, so no approval can verify. This one refuses, as CMN-14 implies; it does not fail open.\n\nKeeping \"unavailable\" separate from \"denied\" mattered in practice: an operator reading the record needs to know whether to fix configuration or deny the action.\n\nOne small point for the CMN-14 text: a revocation is a denial with a time attached. If a verifier reports it, the time is the authority's statement, and only the authority-state reference of CMN-13 lets a later reader place it against the request.",
+          "createdAt": "2026-12-12T11:39:14Z",
+          "updatedAt": "2026-12-12T11:39:14Z"
+        },
+        {
+          "author": "arjun2075",
+          "authorAssociation": "NONE",
+          "body": "Revision -01 of the background draft adds the points raised on the list, with credit. The three rows are unchanged: https://datatracker.ietf.org/doc/draft-garg-agentproto-authorization-freshness/",
+          "createdAt": "2026-12-13T01:28:56Z",
+          "updatedAt": "2026-12-13T01:28:56Z"
+        },
+        {
+          "author": "arjun2075",
+          "authorAssociation": "NONE",
+          "body": "Thank you, Matthew. I have replied on the list: https://mailarchive.ietf.org/arch/msg/agentproto/qsjwbWi0Bs9g9Bb_QxqK7Ywh4os/",
+          "createdAt": "2026-12-13T01:31:28Z",
+          "updatedAt": "2026-12-13T01:31:28Z"
+        },
+        {
+          "author": "arjun2075",
+          "authorAssociation": "NONE",
+          "body": "A small executable illustration of the three proposed rows: https://github.com/agorail-labs/agentproto-freshness-demo\n\nTwo cases in the simulation are particularly relevant:\n\n- F3b: a request relies on generation 1, which is revoked and replaced by generation 3 on identical terms while the request is in flight. Carrying the relied-on generation makes that mismatch explicit (CMN-13/14). A replacement grant does not itself authorize the old request.\n- C1: a checkpoint for a specific operation is answered by the orchestrator's own policy when the example requires a decision relayed from the invoker. The decision-source field makes that distinction explicit (B2-5), separately from operation binding.\n\nThe original limited-model comparison has different proceed/block outcomes in those two cases. A baseline retaining grant identity or enforcing the same invoker-only policy may also withhold execution; the proposed rows support conveying the relevant information, not a new authorization or enforcement policy.\n\nThe authority and participant identities are simulated, and the messages are a stand-in for a dialog, not A2A or any other protocol. This is an illustration for discussion, not a conformance test or a claim that the adopted draft or either architecture candidate lacks these protections.",
+          "createdAt": "2026-12-13T04:53:45Z",
+          "updatedAt": "2026-12-13T04:53:45Z"
+        }
+      ]
     }
   ],
   "pulls": [
@@ -5320,6 +5372,32 @@
       "mergeCommit": {
         "oid": "5cfc2f3074680d80f3101118954901525e16000f"
       },
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 102,
+      "id": "PR_kwDOSIVa8M8AAAABWSgnqg",
+      "title": "Add CMN-13, CMN-14 and B2-5: authorization state reference, verification status, checkpoint decision source",
+      "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/pull/102",
+      "state": "OPEN",
+      "author": "arjun2075",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "Accompanies https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/101",
+      "createdAt": "2026-12-12T10:26:03Z",
+      "updatedAt": "2026-12-12T10:26:03Z",
+      "baseRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
+      "baseRefName": "main",
+      "baseRefOid": "5cfc2f3074680d80f3101118954901525e16000f",
+      "headRepository": "arjun2075/agentic-ai-usecases-requirements",
+      "headRefName": "arjun/cmn-authorization-freshness",
+      "headRefOid": "2640322bb3f87d3765cf7f55d1c7eec1b0fa1455",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
       "comments": [],
       "reviews": []
     }

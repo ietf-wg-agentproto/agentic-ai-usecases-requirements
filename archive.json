@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-24T04:36:21.298368+00:00",
+  "timestamp": "2026-12-27T03:54:39.177584+00:00",
   "repo": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
   "labels": [
     {
@@ -1298,9 +1298,17 @@
       "labels": [],
       "body": "The list thread \"Use case input: recomputing whether an agent acted within a delegated grant\" produced the following text for B3-3. It merges the additions from Sierra Catalina, Xinghua Zhao and Ise, and Sierra confirmed it on 22 December.\n\n\"Where a dialog identifier is visible to a participant in another administrative domain, it is required to be carried as a structured pair of a canonicalized identifier of the creating domain and a dialog id unique within that domain, and the domain attribution is required to be verifiable by a recipient that holds that domain's trust anchor or key. A recipient that receives a missing or ambiguous attribution, or that cannot verify one, is required not to treat the reference as a match. The protocol is required to let a recipient distinguish an attribution check that failed from one that could not be completed, and a check that could not be completed establishes neither a match nor a mismatch.\"\n\nThe text does not name a verdict label, so each implementation keeps the wording of its own gate record.\n\nList messages:\nhttps://mailarchive.ietf.org/arch/msg/agentproto/XNvCI1IWabEaf3IEW2IN9fz9crQ/\nhttps://mailarchive.ietf.org/arch/msg/agentproto/F2GXElQqqAmMK_BDobBrVuc87ys/\nhttps://mailarchive.ietf.org/arch/msg/agentproto/9Oa3ESaO3bWeMC9gkKdjBRMhw7E/\nhttps://mailarchive.ietf.org/arch/msg/agentproto/EP3n750FgZ1qzKAV5P7twpuOgFU/\nhttps://mailarchive.ietf.org/arch/msg/agentproto/QcJ8W_YlDu4SD35oax1IoI43YfM/",
       "createdAt": "2026-12-23T04:43:04Z",
-      "updatedAt": "2026-12-23T04:43:04Z",
+      "updatedAt": "2026-12-25T09:18:01Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "Sup3rn0vaN0w",
+          "authorAssociation": "NONE",
+          "body": "Happy Holidays to all!\n\nI support this text, with one addition.\n\nThere is more than one reason a check could not be completed. If the recipient lacks the trust anchor or key of the creating domain, a party that holds one can complete the check, and it may still fail there. If the attribution is missing, no key helps. Hence, a party that receives the result cannot tell if the key itself would settle it.\n\nSo, I would add one sentence at the end of this text.\n\n> The reason a check could not be completed is required to be carried with its result.\n\nSection 4 of draft-ahuja-agent-routing-policy-04 carries the reason for scope comparison, because there too the next step depends on it.\n\nSumit P. Ahuja\nMain Labs",
+          "createdAt": "2026-12-25T09:18:01Z",
+          "updatedAt": "2026-12-25T09:18:01Z"
+        }
+      ]
     }
   ],
   "pulls": [

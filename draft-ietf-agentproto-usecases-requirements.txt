@@ -5,9 +5,9 @@
 Agent Communication Protocols                                   T. Reddy
 Internet-Draft                                                 Z. Sarker
 Intended status: Informational                                     Nokia
-Expires: 12 June 2027                                             K. Yao
+Expires: 1 July 2027                                              K. Yao
                                                             China Mobile
-                                                         9 December 2026
+                                                        28 December 2026
 
 
                  Agentic AI Use Cases and Requirements
@@ -45,7 +45,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 12 June 2027.
+   This Internet-Draft will expire on 1 July 2027.
 
 Copyright Notice
 
@@ -584,64 +584,67 @@ Table of Contents
 
    5.  Instead of sending the booking request again, which could book a
        second room, the orchestrator asks the hotel agent for the
-       outcome of its request.  It learns that the room was booked and
-       uses that booking.
+       outcome of its request (B1-6).  It learns that the room was
+       booked and uses that booking.
 
 4.2.4.  Protocol Requirements
 
-     +========+=========================================+===========+
-     | REQ-ID | Description                             | Tag       |
-     +========+=========================================+===========+
-     | B1-1   | The protocol is required to allow an    | Transport |
-     |        | orchestrator to delegate a request to   |           |
-     |        | an agent, and the agent to acknowledge  |           |
-     |        | it.                                     |           |
-     +--------+-----------------------------------------+-----------+
-     | B1-2   | The protocol is required to support     | Transport |
-     |        | asynchronous delegation, allowing the   |           |
-     |        | orchestrator to delegate to multiple    |           |
-     |        | agents without waiting for each to      |           |
-     |        | complete before proceeding.             |           |
-     +--------+-----------------------------------------+-----------+
-     | B1-3   | The protocol is required to allow an    | Transport |
-     |        | agent to return its completed output to |           |
-     |        | the orchestrator.                       |           |
-     +--------+-----------------------------------------+-----------+
-     | B1-4   | The protocol is required to support     | Transport |
-     |        | streaming of intermediate results from  |           |
-     |        | the agent to the orchestrator while a   |           |
-     |        | delegated request is in progress.       |           |
-     +--------+-----------------------------------------+-----------+
-     | B1-5   | The protocol is required to allow an    | Transport |
-     |        | orchestrator to cancel a request it     |           |
-     |        | delegated to an agent.                  |           |
-     +--------+-----------------------------------------+-----------+
-     | B1-6   | The protocol is required to enable a    | Dialog    |
-     |        | dialog to survive a network             |           |
-     |        | interruption or change, and to enable a |           |
-     |        | participant to resume an interrupted    |           |
-     |        | dialog with its prior dialog context.   |           |
-     +--------+-----------------------------------------+-----------+
-     | B1-7   | On resumption, the protocol is required | Dialog,   |
-     |        | to enable the receiving participant to  | Security  |
-     |        | verify that (1) the party resuming the  |           |
-     |        | dialog is the participant whose         |           |
-     |        | exchange was interrupted, (2) the       |           |
-     |        | dialog context presented is the current |           |
-     |        | state of that dialog, and (3) the       |           |
-     |        | dialog has not been terminated and its  |           |
-     |        | authorization has not been revoked.     |           |
-     +--------+-----------------------------------------+-----------+
-     | B1-8   | If any check in B1-7 fails or cannot be | Dialog,   |
-     |        | completed, the dialog is not resumed    | Security  |
-     |        | and the protocol is required to signal  |           |
-     |        | the reason.  The receiving participant  |           |
-     |        | is required to be able to determine     |           |
-     |        | whether the check failed or could not   |           |
-     |        | be completed.                           |           |
-     +--------+-----------------------------------------+-----------+
+    +========+============================================+===========+
+    | REQ-ID | Description                                | Tag       |
+    +========+============================================+===========+
+    | B1-1   | The protocol is required to allow an       | Transport |
+    |        | orchestrator to delegate a request to an   |           |
+    |        | agent, and the agent to acknowledge it.    |           |
+    +--------+--------------------------------------------+-----------+
+    | B1-2   | The protocol is required to support        | Transport |
+    |        | asynchronous delegation, allowing the      |           |
+    |        | orchestrator to delegate to multiple       |           |
+    |        | agents without waiting for each to         |           |
+    |        | complete before proceeding.                |           |
+    +--------+--------------------------------------------+-----------+
+    | B1-3   | The protocol is required to allow an agent | Transport |
+    |        | to return its completed output to the      |           |
+    |        | orchestrator.                              |           |
+    +--------+--------------------------------------------+-----------+
+    | B1-4   | The protocol is required to support        | Transport |
+    |        | streaming of intermediate results from the |           |
+    |        | agent to the orchestrator while a          |           |
+    |        | delegated request is in progress.          |           |
+    +--------+--------------------------------------------+-----------+
+    | B1-5   | The protocol is required to allow an       | Transport |
+    |        | orchestrator to cancel a request it        |           |
+    |        | delegated to an agent.                     |           |
+    +--------+--------------------------------------------+-----------+
+    | B1-6   | The protocol is required to enable a       | Dialog    |
+    |        | dialog to survive a network interruption   |           |
+    |        | or change, and to enable a participant to  |           |
+    |        | resume an interrupted dialog with its      |           |
+    |        | prior dialog context.  After resuming, the |           |
+    |        | delegating participant is required to be   |           |
+    |        | able to learn the outcome of a request it  |           |
+    |        | sent before the interruption: completed,   |           |
+    |        | not performed, or cannot be determined.    |           |
+    +--------+--------------------------------------------+-----------+
+    | B1-7   | On resumption, the protocol is required to | Dialog,   |
+    |        | enable the receiving participant to verify | Security  |
+    |        | that (1) the party resuming the dialog is  |           |
+    |        | the participant whose exchange was         |           |
+    |        | interrupted, (2) the dialog context        |           |
+    |        | presented is the current state of that     |           |
+    |        | dialog, and (3) the dialog has not been    |           |
+    |        | terminated and its authorization has not   |           |
+    |        | been revoked.                              |           |
+    +--------+--------------------------------------------+-----------+
+    | B1-8   | If any check in B1-7 fails or cannot be    | Dialog,   |
+    |        | completed, the dialog is not resumed and   | Security  |
+    |        | the protocol is required to signal the     |           |
+    |        | reason.  The receiving participant is      |           |
+    |        | required to be able to determine whether   |           |
+    |        | the check failed or could not be           |           |
+    |        | completed.                                 |           |
+    +--------+--------------------------------------------+-----------+
 
-                                 Table 3
+                                  Table 3
 
 4.3.  Long-Running Delegation with Authorization Checkpoint
 

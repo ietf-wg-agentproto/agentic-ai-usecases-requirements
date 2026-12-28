@@ -429,8 +429,8 @@ run by different providers.
 
 5. Instead of sending the booking request again, which could book a
    second room, the orchestrator asks the hotel agent for the outcome
-   of its request. It learns that the room was booked and uses that
-   booking.
+   of its request (B1-6). It learns that the room was booked and uses
+   that booking.
 
 ### Protocol Requirements {#b1-protocol-requirements}
 
@@ -441,7 +441,7 @@ run by different providers.
 | B1-3  | The protocol is required to allow an agent to return its completed output to the orchestrator. | Transport |
 | B1-4  | The protocol is required to support streaming of intermediate results from the agent to the orchestrator while a delegated request is in progress. | Transport |
 | B1-5  | The protocol is required to allow an orchestrator to cancel a request it delegated to an agent. | Transport |
-| B1-6  | The protocol is required to enable a dialog to survive a network interruption or change, and to enable a participant to resume an interrupted dialog with its prior dialog context. | Dialog |
+| B1-6  | The protocol is required to enable a dialog to survive a network interruption or change, and to enable a participant to resume an interrupted dialog with its prior dialog context. After resuming, the delegating participant is required to be able to learn the outcome of a request it sent before the interruption: completed, not performed, or cannot be determined. | Dialog |
 | B1-7  | On resumption, the protocol is required to enable the receiving participant to verify that (1) the party resuming the dialog is the participant whose exchange was interrupted, (2) the dialog context presented is the current state of that dialog, and (3) the dialog has not been terminated and its authorization has not been revoked. | Dialog, Security |
 | B1-8  | If any check in B1-7 fails or cannot be completed, the dialog is not resumed and the protocol is required to signal the reason. The receiving participant is required to be able to determine whether the check failed or could not be completed. | Dialog, Security |
 

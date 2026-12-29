@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-27T03:54:39.177584+00:00",
+  "timestamp": "2026-12-29T05:38:20.066315+00:00",
   "repo": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
   "labels": [
     {
@@ -5488,24 +5488,26 @@
       "id": "PR_kwDOSIVa8M8AAAABWrod6g",
       "title": "Address comments from the WG",
       "url": "https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/pull/103",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "tireddy2",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "",
       "createdAt": "2026-12-14T08:06:50Z",
-      "updatedAt": "2026-12-14T08:06:50Z",
+      "updatedAt": "2026-12-28T08:17:45Z",
       "baseRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
       "baseRefName": "main",
       "baseRefOid": "5cfc2f3074680d80f3101118954901525e16000f",
       "headRepository": "ietf-wg-agentproto/agentic-ai-usecases-requirements",
       "headRefName": "tireddy2-patch-24",
       "headRefOid": "45dc5d5ced0f3a1c5864908f9d4b0c3f648ef691",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-28T08:17:45Z",
+      "mergedAt": "2026-12-28T08:17:45Z",
+      "mergedBy": "tireddy2",
+      "mergeCommit": {
+        "oid": "f9336df6cacb7b4d52c95d50d7f3b3db5fb2b1fd"
+      },
       "comments": [],
       "reviews": []
     }
